@@ -119,7 +119,11 @@
                       [class.badge--success]="m.tipoMovimiento === 'ENTRADA'"
                       [class.badge--danger]="m.tipoMovimiento === 'SALIDA'"
                       [class.badge--info]="m.tipoMovimiento === 'AJUSTE'"
-                    >{{ tipoLabel(m.tipoMovimiento) }}</span>
+                    ><ng-icon
+                        class="estado-icono"
+                        aria-hidden="true"
+                        [name]="m.tipoMovimiento === 'ENTRADA' ? 'lucideArrowDownToLine' : m.tipoMovimiento === 'SALIDA' ? 'lucideArrowUpFromLine' : 'lucideScale'"
+                      />{{ tipoLabel(m.tipoMovimiento) }}</span>
                   </td>
                   <td class="num">{{ m.cantidad | number }}</td>
                   <td class="num">{{ m.stockResultante | number }}</td>

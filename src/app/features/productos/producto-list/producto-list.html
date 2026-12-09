@@ -66,6 +66,7 @@
               <td class="num">{{ p.precioVenta | money }}</td>
               <td class="num">
                 <span class="badge" [class.badge--danger]="esStockBajo(p)" [class.badge--success]="!esStockBajo(p)">
+                  <ng-icon class="estado-icono" aria-hidden="true" [name]="esStockBajo(p) ? 'lucideTriangleAlert' : 'lucideCircleCheck'" />
                   {{ p.stockActual | number }}
                   · {{ esStockBajo(p) ? 'Stock bajo' : 'Stock suficiente' }}
                 </span>

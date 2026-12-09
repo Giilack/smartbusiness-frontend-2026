@@ -40,7 +40,13 @@ export class ToastService {
   private push(type: ToastType, text: string, action?: ToastAction) {
     const id = ++this.seq;
     this.toasts.update((list) => [...list, { id, type, text, action }]);
+    // Con "Avisos visuales reforzados" (panel de accesibilidad) la notificación
+    // queda hasta que el usuario la cierra: quien no oye depende solo de la
+    // vista y puede no estar mirando la pantalla en ese momento (WCAG 2.2.1).
+    if (document.documentElement.hasAttribute('data-visual-alerts')) {
+      return;
+    }
     // Con acción se deja más tiempo para que el usuario alcance a usarla
-    setTimeout(() => this.dismiss(id), type === 'error' || action ? 7000 : 4000);
+    setTimeout(() => this.dismiss(id), type === 'error' || action ? 8000 : 5000);
   }
 }

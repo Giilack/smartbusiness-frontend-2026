@@ -22,20 +22,24 @@
   --c-primary-deep: #1f2266;
   --c-primary-soft: #eceeff;
   --c-primary-contrast: #ffffff;
+  /* Texto sobre botones de color (verde, rojo) */
+  --c-on-accent: #ffffff;
 
   /* Color secundario: ramp esmeralda/teal */
-  --c-secondary: #12b76a;
-  --c-secondary-dark: #0c8a50;
+  /* Accesibilidad (Entrega 3): verdes, rojo, azul y ámbar oscurecidos para
+     llegar a 4.5:1 en texto y botones (WCAG 1.4.3); antes #12b76a daba 2.6:1. */
+  --c-secondary: #0a7d48;
+  --c-secondary-dark: #08603a;
   --c-secondary-soft: #e1f9ee;
 
   /* Semánticos */
-  --c-success: #0c9d5c;
+  --c-success: #067a46;
   --c-success-soft: #e1f9ee;
-  --c-warning: #b45309;
+  --c-warning: #a14a07;
   --c-warning-soft: #fef3d6;
-  --c-danger: #dc2626;
+  --c-danger: #c01c1c;
   --c-danger-soft: #fde3e3;
-  --c-info: #2563eb;
+  --c-info: #1d4ed8;
   --c-info-soft: #e3ecfd;
   /* "IA / Insight": morado propio del sistema para todo lo relacionado a IA */
   --c-insight: #7c3aed;
@@ -79,6 +83,7 @@
     --c-primary-deep: #dbdcfb;
     --c-primary-soft: #262a63;
     --c-primary-contrast: #12142a;
+    --c-on-accent: #12142a;
 
     --c-secondary: #3ed393;
     --c-secondary-dark: #6fe0ac;
@@ -119,6 +124,7 @@
   --c-primary-deep: #dbdcfb;
   --c-primary-soft: #262a63;
   --c-primary-contrast: #12142a;
+  --c-on-accent: #12142a;
 
   --c-secondary: #3ed393;
   --c-secondary-dark: #6fe0ac;
@@ -346,13 +352,13 @@ kbd {
 
 .btn--danger {
   --btn-bg: var(--c-danger);
-  --btn-fg: #fff;
+  --btn-fg: var(--c-on-accent);
 }
 
 /* Verde secundario: acciones de "crear" (ej. "+ Nuevo negocio" en Figma) */
 .btn--secondary {
   --btn-bg: var(--c-secondary);
-  --btn-fg: #fff;
+  --btn-fg: var(--c-on-accent);
 }
 
 .btn--sm {
@@ -415,6 +421,17 @@ kbd {
   color: var(--c-danger);
   font-size: 0.82rem;
   font-weight: 600;
+}
+/* El error no depende solo del color rojo: lleva un símbolo de advertencia
+   (daltonismo, WCAG 1.4.1). El texto alternativo vacío evita que el lector
+   de pantalla lo lea. */
+.field-error::before {
+  content: '⚠ ' / '';
+}
+.field--error .input,
+.field--error .select,
+.field--error .textarea {
+  border-width: 2px;
 }
 
 .form-grid {
@@ -632,10 +649,130 @@ button, .btn, select, input:not([type='checkbox']):not([type='radio']) { min-hei
   --c-warning: #70354a; --c-warning-soft: #fae7ee;
   --c-info: #00645f; --c-info-soft: #def5f0; --c-insight: #7e285c; --c-insight-soft: #f9e5f1;
 }
-/* Los fondos semánticos son claros en estas paletas, también en tema oscuro. */
-:root:not([data-color-mode='normal'])[data-color-mode]:not([data-high-contrast]) :is(.badge, .msg__text) {
-  color: #171b34;
+/* Entrega 3: variantes de las paletas para el tema oscuro. Antes se usaban
+   los mismos tonos oscuros del tema claro sobre fondo oscuro (contraste < 3:1).
+   Ahora los acentos son claros y el texto sobre botones de color es oscuro;
+   todas las combinaciones superan 4.5:1. */
+:root[data-theme='dark'][data-color-mode='protanopia']:not([data-high-contrast]) {
+  --c-primary: #7fa8ff; --c-primary-dark: #a9c4ff; --c-primary-soft: #1b2a4d;
+  --c-primary-contrast: #12142a; --c-on-accent: #12142a;
+  --c-secondary: #7fa8ff; --c-secondary-dark: #a9c4ff; --c-secondary-soft: #1b2a4d;
+  --c-success: #7fa8ff; --c-success-soft: #1b2a4d; --c-info: #7fa8ff; --c-info-soft: #1b2a4d;
+  --c-danger: #f5a25a; --c-danger-soft: #3d2614; --c-warning: #f2d16b; --c-warning-soft: #3a3010;
+  --c-insight: #c3a6ff; --c-insight-soft: #2c2050;
 }
-:root:not([data-color-mode='normal'])[data-color-mode]:not([data-high-contrast]) .msg--user .msg__text {
-  color: #fff;
+:root[data-theme='dark'][data-color-mode='deuteranopia']:not([data-high-contrast]) {
+  --c-primary: #6db3f2; --c-primary-dark: #9ccbf6; --c-primary-soft: #13304a;
+  --c-primary-contrast: #12142a; --c-on-accent: #12142a;
+  --c-secondary: #6db3f2; --c-secondary-dark: #9ccbf6; --c-secondary-soft: #13304a;
+  --c-success: #6db3f2; --c-success-soft: #13304a; --c-info: #6db3f2; --c-info-soft: #13304a;
+  --c-danger: #f0a04b; --c-danger-soft: #3b2612; --c-warning: #e8cc5c; --c-warning-soft: #383010;
+  --c-insight: #c3a6ff; --c-insight-soft: #2c2050;
+}
+:root[data-theme='dark'][data-color-mode='tritanopia']:not([data-high-contrast]) {
+  --c-primary: #4fd1c5; --c-primary-dark: #8be3da; --c-primary-soft: #0f3532;
+  --c-primary-contrast: #12142a; --c-on-accent: #12142a;
+  --c-secondary: #4fd1c5; --c-secondary-dark: #8be3da; --c-secondary-soft: #0f3532;
+  --c-success: #4fd1c5; --c-success-soft: #0f3532; --c-info: #4fd1c5; --c-info-soft: #0f3532;
+  --c-danger: #f37aa6; --c-danger-soft: #3d1a29; --c-warning: #f4a6c4; --c-warning-soft: #3a1d29;
+  --c-insight: #e8a0d0; --c-insight-soft: #3a1a30;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light'])[data-color-mode='protanopia']:not([data-high-contrast]) {
+    --c-primary: #7fa8ff; --c-primary-dark: #a9c4ff; --c-primary-soft: #1b2a4d;
+    --c-primary-contrast: #12142a; --c-on-accent: #12142a;
+    --c-secondary: #7fa8ff; --c-secondary-dark: #a9c4ff; --c-secondary-soft: #1b2a4d;
+    --c-success: #7fa8ff; --c-success-soft: #1b2a4d; --c-info: #7fa8ff; --c-info-soft: #1b2a4d;
+    --c-danger: #f5a25a; --c-danger-soft: #3d2614; --c-warning: #f2d16b; --c-warning-soft: #3a3010;
+    --c-insight: #c3a6ff; --c-insight-soft: #2c2050;
+  }
+  :root:not([data-theme='light'])[data-color-mode='deuteranopia']:not([data-high-contrast]) {
+    --c-primary: #6db3f2; --c-primary-dark: #9ccbf6; --c-primary-soft: #13304a;
+    --c-primary-contrast: #12142a; --c-on-accent: #12142a;
+    --c-secondary: #6db3f2; --c-secondary-dark: #9ccbf6; --c-secondary-soft: #13304a;
+    --c-success: #6db3f2; --c-success-soft: #13304a; --c-info: #6db3f2; --c-info-soft: #13304a;
+    --c-danger: #f0a04b; --c-danger-soft: #3b2612; --c-warning: #e8cc5c; --c-warning-soft: #383010;
+    --c-insight: #c3a6ff; --c-insight-soft: #2c2050;
+  }
+  :root:not([data-theme='light'])[data-color-mode='tritanopia']:not([data-high-contrast]) {
+    --c-primary: #4fd1c5; --c-primary-dark: #8be3da; --c-primary-soft: #0f3532;
+    --c-primary-contrast: #12142a; --c-on-accent: #12142a;
+    --c-secondary: #4fd1c5; --c-secondary-dark: #8be3da; --c-secondary-soft: #0f3532;
+    --c-success: #4fd1c5; --c-success-soft: #0f3532; --c-info: #4fd1c5; --c-info-soft: #0f3532;
+    --c-danger: #f37aa6; --c-danger-soft: #3d1a29; --c-warning: #f4a6c4; --c-warning-soft: #3a1d29;
+    --c-insight: #e8a0d0; --c-insight-soft: #3a1a30;
+  }
+}
+/* Alto contraste usa fondo blanco: el texto sobre botones de color es blanco. */
+:root[data-high-contrast] {
+  --c-on-accent: #fff;
+}
+
+/* ===================================================== Entrega 3 (PA3)
+   Mejoras de accesibilidad derivadas de la revisión con WCAG 2.2 AA. */
+
+/* Enlaces dentro de un texto: subrayados, no solo de otro color (1.4.1). */
+/* Solo enlaces dentro de un párrafo; el menú y los botones no se subrayan. */
+:is(p, .auth__alt, .field-hint, .faq-list) a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Foco reforzado (visión baja): anillo de dos colores, visible sobre
+   cualquier fondo claro u oscuro (2.4.7 y 2.4.13). */
+:root[data-strong-focus] :focus-visible {
+  outline: 3px solid #111 !important;
+  outline-offset: 2px !important;
+  box-shadow: 0 0 0 6px #ffd23f !important;
+}
+
+/* Avisos visuales reforzados (discapacidad auditiva): las notificaciones
+   no desaparecen solas, son más grandes y destellan una vez al llegar. */
+:root[data-visual-alerts] .toast {
+  border-width: 2px;
+  font-size: 1.05rem;
+}
+:root[data-visual-alerts] .toast p {
+  font-size: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-visual-alerts]:not([data-reduce-motion]) .toast {
+    animation: aviso-destello 0.9s ease 1;
+  }
+}
+@keyframes aviso-destello {
+  0%, 100% { box-shadow: var(--shadow-lg); }
+  35% { box-shadow: 0 0 0 6px var(--c-warning), var(--shadow-lg); }
+}
+
+/* Estado = color + ícono + texto, para que se distinga con daltonismo. */
+.estado-icono {
+  font-size: 0.95em;
+  flex-shrink: 0;
+}
+
+/* Reflujo (WCAG 1.4.10): a 320 px o con texto al 200 % no debe aparecer
+   desplazamiento horizontal de la página. */
+/* El texto oculto de la cabecera «Acciones» escapaba del contenedor con
+   desplazamiento y ensanchaba toda la página en el catálogo. */
+.table-wrap {
+  position: relative;
+}
+/* Las columnas de cuadrícula no deben crecer por el ancho mínimo de un campo. */
+:where(.grid-2, .two-col, .form-grid) > * {
+  min-width: 0;
+}
+.input,
+.select,
+.textarea {
+  min-width: 0;
+}
+
+/* Foco visible en campos de texto (2.4.7 y 1.4.11): antes solo cambiaba el
+   borde y aparecía un halo muy claro (#eceeff), casi invisible sobre blanco. */
+.input:focus-visible,
+.select:focus-visible,
+.textarea:focus-visible {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 1px;
 }

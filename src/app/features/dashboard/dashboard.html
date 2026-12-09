@@ -26,9 +26,9 @@
       <span class="kpi__label">Stock bajo</span>
       <strong class="kpi__value">{{ stockBajo() | number }}</strong>
       @if (stockBajo() > 0) {
-        <span class="badge badge--warning">Requieren atención</span>
+        <span class="badge badge--warning"><ng-icon class="estado-icono" name="lucideTriangleAlert" aria-hidden="true" /> Requieren atención</span>
       } @else {
-        <span class="badge badge--success">Al día</span>
+        <span class="badge badge--success"><ng-icon class="estado-icono" name="lucideCircleCheck" aria-hidden="true" /> Al día</span>
       }
     </div>
     <div class="kpi card">
@@ -66,7 +66,11 @@
                 class="badge"
                 [class.badge--danger]="a.nivel === 'CRITICO'"
                 [class.badge--warning]="a.nivel === 'ALERTA'"
-              >{{ a.nivel }}</span>
+              ><ng-icon
+                  class="estado-icono"
+                  aria-hidden="true"
+                  [name]="a.nivel === 'CRITICO' ? 'lucideOctagonAlert' : 'lucideTriangleAlert'"
+                />{{ a.nivel === 'CRITICO' ? 'CRÍTICO' : a.nivel }}</span>
             </li>
           }
         </ul>
@@ -99,6 +103,12 @@
                 [class.badge--success]="a.tipo === 'ALTA_DEMANDA'"
                 [class.badge--danger]="a.tipo === 'CAIDA_VENTAS'"
               >
+                <ng-icon
+                  class="estado-icono"
+                  aria-hidden="true"
+                  [name]="a.tipo === 'ALTA_DEMANDA' ? 'lucideTrendingUp' : 'lucideTrendingDown'"
+                />
+                {{ a.tipo === 'ALTA_DEMANDA' ? 'Sube' : 'Baja' }}
                 {{ a.variacionPorcentual > 0 ? '+' : '' }}{{ a.variacionPorcentual | number: '1.0-0' }}%
               </span>
             </li>

@@ -66,10 +66,12 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  /* Objetivo táctil de 44 px de alto (WCAG 2.5.8; antes 22 px) */
+  min-height: 44px;
   font-size: 0.9rem;
   cursor: pointer;
 }
 .check input {
-  width: 18px;
-  height: 18px;
+  width: 22px;
+  height: 22px;
 }

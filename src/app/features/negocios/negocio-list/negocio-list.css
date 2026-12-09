@@ -3,8 +3,11 @@
   border-bottom: 1px solid var(--c-border);
 }
 .mini-top__inner {
-  height: var(--topbar-h);
+  min-height: var(--topbar-h);
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-block: 0.5rem;
   align-items: center;
   justify-content: space-between;
 }

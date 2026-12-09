@@ -9,6 +9,7 @@ export const ATAJOS_GLOBALES: Atajo[] = [
   { teclas: ['N'], accion: 'Nueva venta' },
   { teclas: ['/'], accion: 'Ir al buscador de la página' },
   { teclas: ['Alt', '1 … 6'], accion: 'Ir a Panel, Productos, Inventario, Ventas, Personal o Asistente' },
+  { teclas: ['Alt', '0'], accion: 'Abrir las opciones de accesibilidad' },
   { teclas: ['?'], accion: 'Mostrar esta ayuda' },
   { teclas: ['Esc'], accion: 'Cerrar menús y diálogos' },
 ];

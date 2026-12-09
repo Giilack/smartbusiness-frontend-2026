@@ -1,6 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { NgIcon } from '@ng-icons/core';
-import { ToastService } from '../../../core/services/toast.service';
+import { ToastService, ToastType } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-toast',
@@ -9,7 +9,7 @@ import { ToastService } from '../../../core/services/toast.service';
     <div class="toast-region" role="region" aria-label="Notificaciones">
       @for (t of toast.toasts(); track t.id) {
         <div class="toast" [class]="'toast--' + t.type" role="alert">
-          <span class="dot" aria-hidden="true"></span>
+          <ng-icon class="ico" [name]="iconos[t.type]" aria-hidden="true" />
           <p>
             <strong>{{ t.type === 'success' ? 'Completado: ' : t.type === 'error' ? 'Error: ' : t.type === 'warning' ? 'Atención: ' : 'Información: ' }}</strong>
             {{ t.text }}
@@ -51,17 +51,15 @@ import { ToastService } from '../../../core/services/toast.service';
       font-size: 0.9rem;
       color: var(--c-text);
     }
-    .dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      margin-top: 0.35rem;
-      background: var(--c-text-faint);
+    /* Cada tipo tiene su propia forma de ícono, no solo su color (daltonismo) */
+    .ico {
+      font-size: 1.15rem;
+      margin-top: 0.05rem;
     }
-    .toast--success .dot { background: var(--c-success); }
-    .toast--error .dot { background: var(--c-danger); }
-    .toast--warning .dot { background: var(--c-warning); }
-    .toast--info .dot { background: var(--c-info); }
+    .toast--success .ico { color: var(--c-success); }
+    .toast--error .ico { color: var(--c-danger); }
+    .toast--warning .ico { color: var(--c-warning); }
+    .toast--info .ico { color: var(--c-info); }
     .toast--success { border-left: 4px solid var(--c-success); }
     .toast--error { border-left: 4px solid var(--c-danger); }
     .toast--warning { border-left: 4px solid var(--c-warning); }
@@ -98,4 +96,10 @@ import { ToastService } from '../../../core/services/toast.service';
 })
 export class Toast {
   protected readonly toast = inject(ToastService);
+  protected readonly iconos: Record<ToastType, string> = {
+    success: 'lucideCircleCheck',
+    error: 'lucideCircleX',
+    warning: 'lucideTriangleAlert',
+    info: 'lucideInfo',
+  };
 }

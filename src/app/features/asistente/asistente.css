@@ -57,7 +57,8 @@
 }
 .msg--user .msg__text {
   background: var(--c-primary);
-  color: #fff;
+  /* Antes #fff fijo: en tema oscuro el índigo es claro y no contrastaba */
+  color: var(--c-primary-contrast);
 }
 
 .chat__input {
@@ -93,4 +94,57 @@
   .sugerencias { grid-template-columns: 1fr; }
   .sabi-toolbar { flex-wrap: wrap; gap: 0.25rem; }
   .msg { max-width: 95%; }
+}
+
+/* Botón de lectura en voz alta bajo cada respuesta de Sabi */
+.msg__voz {
+  align-self: flex-start;
+  margin-top: 0.35rem;
+  gap: 0.4rem;
+}
+
+/* Respuesta estructurada de Sabi: títulos, listas y negritas reales */
+.msg__text--rico {
+  white-space: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+.msg__text--rico h3 {
+  font-size: 1rem;
+  margin: 0.35rem 0 0;
+}
+.msg__text--rico ul,
+.msg__text--rico ol {
+  margin: 0;
+  padding-left: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+/* Tablas que devuelve Gemini: tabla real, con desplazamiento propio en móvil */
+.msg__tabla {
+  overflow-x: auto;
+  max-width: 100%;
+}
+.msg__tabla table {
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  min-width: 100%;
+}
+.msg__tabla th,
+.msg__tabla td {
+  border: 1px solid var(--c-border);
+  padding: 0.35rem 0.55rem;
+  text-align: left;
+  vertical-align: top;
+}
+.msg__tabla th {
+  background: var(--c-surface);
+  font-weight: 700;
+}
+.msg__tabla:focus-visible {
+  outline: 3px solid var(--c-primary);
+  outline-offset: 2px;
 }

@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { NgIcon } from '@ng-icons/core';
 import { ProductoService } from '../../../core/services/producto.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { ConfirmService } from '../../../core/services/confirm.service';
@@ -13,7 +14,7 @@ import { MoneyPipe } from '../../../shared/pipes/money.pipe';
 
 @Component({
   selector: 'app-producto-list',
-  imports: [RouterLink, FormsModule, DecimalPipe, MoneyPipe, Spinner, EmptyState],
+  imports: [RouterLink, FormsModule, DecimalPipe, MoneyPipe, Spinner, EmptyState, NgIcon],
   templateUrl: './producto-list.html',
   styleUrl: './producto-list.css',
 })

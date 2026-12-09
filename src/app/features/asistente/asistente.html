@@ -22,10 +22,51 @@
         </div>
       </div>
     }
-    @for (m of mensajes(); track $index) {
+    @for (m of mensajes(); track $index; let i = $index) {
       <div class="msg" [class.msg--user]="m.autor === 'usuario'">
         <span class="msg__who">@if (m.autor === 'asistente') { <app-sabi-avatar class="sabi-message-avatar" /> }{{ m.autor === 'usuario' ? 'Tú' : 'Sabi' }}</span>
-        <p class="msg__text">{{ m.texto }}</p>
+        @if (m.bloques) {
+          <div class="msg__text msg__text--rico">
+            @for (b of m.bloques; track $index) {
+              @switch (b.tipo) {
+                @case ('titulo') {
+                  <h3>@for (p of b.partes; track $index) {@if (p.negrita) {<strong>{{ p.texto }}</strong>} @else {{{ p.texto }}}}</h3>
+                }
+                @case ('parrafo') {
+                  <p>@for (p of b.partes; track $index) {@if (p.negrita) {<strong>{{ p.texto }}</strong>} @else {{{ p.texto }}}}</p>
+                }
+                @case ('tabla') {
+                  <div class="msg__tabla" tabindex="0" role="region" aria-label="Tabla de la respuesta de Sabi">
+                    <table>
+                      <thead><tr>@for (c of b.cabecera; track $index) {<th scope="col">@for (p of c; track $index) {{{ p.texto }}}</th>}</tr></thead>
+                      <tbody>@for (f of b.filas; track $index) {<tr>@for (c of f; track $index) {<td>@for (p of c; track $index) {@if (p.negrita) {<strong>{{ p.texto }}</strong>} @else {{{ p.texto }}}}</td>}</tr>}</tbody>
+                    </table>
+                  </div>
+                }
+                @case ('lista') {
+                  @if (b.ordenada) {
+                    <ol>@for (item of b.items; track $index) {<li>@for (p of item; track $index) {@if (p.negrita) {<strong>{{ p.texto }}</strong>} @else {{{ p.texto }}}}</li>}</ol>
+                  } @else {
+                    <ul>@for (item of b.items; track $index) {<li>@for (p of item; track $index) {@if (p.negrita) {<strong>{{ p.texto }}</strong>} @else {{{ p.texto }}}}</li>}</ul>
+                  }
+                }
+              }
+            }
+          </div>
+        } @else {
+          <p class="msg__text">{{ m.texto }}</p>
+        }
+        @if (m.autor === 'asistente' && vozDisponible) {
+          <button
+            type="button"
+            class="btn btn--ghost btn--sm msg__voz"
+            [attr.aria-pressed]="leyendo() === i"
+            (click)="alternarLectura(i)"
+          >
+            <ng-icon [name]="leyendo() === i ? 'lucideSquare' : 'lucideVolume2'" aria-hidden="true" />
+            {{ leyendo() === i ? 'Detener lectura' : 'Escuchar respuesta' }}
+          </button>
+        }
       </div>
     }
     @if (enviando()) {
