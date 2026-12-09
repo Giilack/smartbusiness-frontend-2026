@@ -23,6 +23,7 @@
 
 /* ---------------------------------------------------------------- Sidebar */
 .sidebar {
+  visibility: hidden;
   position: fixed;
   inset: 0 auto 0 0;
   width: var(--sidebar-w);
@@ -36,6 +37,7 @@
 }
 
 .shell--drawer-open .sidebar {
+  visibility: visible;
   transform: translateX(0);
   box-shadow: var(--shadow-lg);
 }
@@ -320,6 +322,7 @@
 /* ---------------------------------------------------------- Desktop >= 960 */
 @media (min-width: 960px) {
   .sidebar {
+    visibility: visible;
     transform: none;
   }
   .main {
@@ -357,3 +360,13 @@
     display: none;
   }
 }
+
+@media (max-width: 420px) {
+  .topbar { flex-wrap: wrap; height: auto; min-height: var(--topbar-h); padding-block: .5rem; gap: .4rem; }
+  .topbar__biz { flex-basis: calc(100% - 60px); }
+  .topbar__actions { margin-left: 0; }
+}
+.main, .content, .container { min-width: 0; }
+.sidebar { max-width: calc(100vw - 56px); }
+.user-btn { color: var(--c-text); }
+.user-btn__role { color: var(--c-text-soft); }

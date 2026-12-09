@@ -558,3 +558,84 @@ table.data tbody tr:hover {
     transition-duration: 0.001ms !important;
   }
 }
+
+/* Accesibilidad y adaptación compartidas por todas las rutas. */
+:root { --c-text-faint: var(--c-text-soft); }
+html { scroll-padding-top: 5rem; }
+body { overflow-wrap: break-word; }
+app-root { padding-bottom: 4.5rem; }
+img, video, canvas { max-width: 100%; }
+input, select, textarea { max-width: 100%; }
+button, a, input, select, textarea, summary { touch-action: manipulation; }
+button, .btn, select, input:not([type='checkbox']):not([type='radio']) { min-height: 44px; }
+:where(.grid, .container, .card, .page-head, form) > * { min-width: 0; }
+:where(.page-head, .toolbar, .filters, .actions) { flex-wrap: wrap; }
+.table-wrap:focus-visible { outline: 3px solid var(--c-primary); outline-offset: 3px; }
+:root[data-reading-spacing] body { line-height: 1.8; letter-spacing: .03em; word-spacing: .08em; }
+:root[data-reading-spacing] :is(p, label, input, textarea, button, td, th, a) { line-height: 1.8; }
+:root[data-highlight-links] a { text-decoration: underline; text-underline-offset: .2em; }
+:root[data-reduce-motion] *, :root[data-reduce-motion] *::before, :root[data-reduce-motion] *::after {
+  animation-duration: .001ms !important; animation-iteration-count: 1 !important;
+  transition-duration: .001ms !important; scroll-behavior: auto !important;
+}
+:root[data-high-contrast] {
+  color-scheme: light;
+  --c-bg: #fff; --c-surface: #fff; --c-surface-2: #f0f0f0;
+  --c-text: #111; --c-text-soft: #303030; --c-text-faint: #303030; --c-border: #555;
+  --c-primary: #292c91; --c-primary-dark: #202275; --c-primary-soft: #ebecff;
+  --c-primary-contrast: #fff; --c-secondary: #00683d; --c-secondary-dark: #00512f;
+  --c-secondary-soft: #e2f5eb; --c-success: #00683d; --c-success-soft: #e2f5eb;
+  --c-danger: #a11212; --c-danger-soft: #ffecec; --c-warning: #754000; --c-warning-soft: #fff2d7;
+  --c-info: #153d9e; --c-info-soft: #e8efff; --c-insight: #51218a; --c-insight-soft: #f0e7fc;
+}
+@media (max-width: 639px) {
+  .container { padding-inline: .75rem; }
+  .page-head > *, .page-head .btn { max-width: 100%; }
+  .page-head .btn { white-space: normal; }
+  table.data th, table.data td { padding: .7rem .75rem; }
+  .chat__input { flex-wrap: wrap; }
+  .chat__input .textarea { min-width: 0; flex-basis: 100%; }
+  .chat__input > button { margin-left: auto; }
+}
+@media (forced-colors: active) {
+  .badge, .btn, .card { border: 1px solid CanvasText; }
+  :focus-visible { outline: 3px solid Highlight; }
+}
+:root[data-theme], :root:not([data-theme]) { --c-text-faint: var(--c-text-soft); }
+@media (max-width: 639px) {
+  .btn, button { overflow-wrap: anywhere; }
+}
+
+/* Paletas alternativas de interfaz: no simulan ni corrigen la visión del usuario.
+   Se aplican a los tokens compartidos, sin alterar fotografías o ilustraciones. */
+:root[data-color-mode='protanopia']:not([data-high-contrast]) {
+  --c-primary: #2449a0; --c-primary-dark: #193575; --c-primary-soft: #e7efff;
+  --c-primary-contrast: #fff; --c-secondary: #2449a0; --c-secondary-dark: #193575; --c-secondary-soft: #e7efff;
+  --c-success: #2449a0; --c-success-soft: #e7efff;
+  --c-danger: #8a4300; --c-danger-soft: #fff0df;
+  --c-warning: #644500; --c-warning-soft: #fff5cc;
+  --c-info: #2449a0; --c-info-soft: #e7efff; --c-insight: #533395; --c-insight-soft: #efe9ff;
+}
+:root[data-color-mode='deuteranopia']:not([data-high-contrast]) {
+  --c-primary: #164f7d; --c-primary-dark: #103b5d; --c-primary-soft: #e2f0fa;
+  --c-primary-contrast: #fff; --c-secondary: #164f7d; --c-secondary-dark: #103b5d; --c-secondary-soft: #e2f0fa;
+  --c-success: #164f7d; --c-success-soft: #e2f0fa;
+  --c-danger: #874600; --c-danger-soft: #fff0dd;
+  --c-warning: #674d00; --c-warning-soft: #fff4cc;
+  --c-info: #164f7d; --c-info-soft: #e2f0fa; --c-insight: #543886; --c-insight-soft: #f0eaff;
+}
+:root[data-color-mode='tritanopia']:not([data-high-contrast]) {
+  --c-primary: #00645f; --c-primary-dark: #004b47; --c-primary-soft: #def5f0;
+  --c-primary-contrast: #fff; --c-secondary: #00645f; --c-secondary-dark: #004b47; --c-secondary-soft: #def5f0;
+  --c-success: #00645f; --c-success-soft: #def5f0;
+  --c-danger: #a12653; --c-danger-soft: #ffe8ef;
+  --c-warning: #70354a; --c-warning-soft: #fae7ee;
+  --c-info: #00645f; --c-info-soft: #def5f0; --c-insight: #7e285c; --c-insight-soft: #f9e5f1;
+}
+/* Los fondos semánticos son claros en estas paletas, también en tema oscuro. */
+:root:not([data-color-mode='normal'])[data-color-mode]:not([data-high-contrast]) :is(.badge, .msg__text) {
+  color: #171b34;
+}
+:root:not([data-color-mode='normal'])[data-color-mode]:not([data-high-contrast]) .msg--user .msg__text {
+  color: #fff;
+}

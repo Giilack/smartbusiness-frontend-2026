@@ -1,0 +1,54 @@
+<a class="landing-skip" href="#inicio">Saltar al contenido</a>
+<header class="landing-header">
+  <a routerLink="/" class="wordmark" aria-label="SmartBusiness IA, inicio"><span class="brand-symbol" aria-hidden="true">S<span>↗</span></span><span>SmartBusiness<span class="brand-ia">IA</span></span></a>
+  <nav aria-label="Navegación de presentación"><a href="#soluciones">Soluciones</a><a href="#sabi">Conoce a Sabi</a><a href="#comenzar">Cómo empezar</a></nav>
+  <div class="header-actions"><app-theme-toggle />@if (!auth.isAuthenticated()) { <a class="login-link" routerLink="/login">Iniciar sesión</a> }<a class="btn" [routerLink]="auth.isAuthenticated() ? '/negocios' : '/registro'">{{ auth.isAuthenticated() ? 'Ir a mis negocios' : 'Empezar' }} <span aria-hidden="true">↗</span></a></div>
+</header>
+
+<main id="inicio" tabindex="-1">
+  <section class="hero landing-container" aria-labelledby="hero-title">
+    <div class="hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PARA QUIENES HACEN CRECER SU NEGOCIO</p>
+      <h1 id="hero-title">Tu negocio tiene<br>potencial.<br><span>Dale inteligencia.</span></h1>
+      <p class="hero-description">Ventas claras, inventario bajo control y un pequeño gran asesor a tu lado. Todo en un solo lugar, con SmartBusiness IA.</p>
+      <div class="hero-actions"><a class="btn cta-main" [routerLink]="auth.isAuthenticated() ? '/negocios' : '/registro'">{{ auth.isAuthenticated() ? 'Entrar a mi negocio' : 'Crear mi cuenta' }} <span aria-hidden="true">→</span></a><a class="text-link" href="#sabi">Quiero conocer a Sabi <span aria-hidden="true">↘</span></a></div>
+      <p class="hero-footnote">Menos intuición a ciegas. Más decisiones con contexto.</p>
+    </div>
+    <div class="hero-visual" aria-label="Vista ilustrativa del panel de negocio con Sabi">
+      <div class="orbit orbit-one" aria-hidden="true"></div><div class="orbit orbit-two" aria-hidden="true"></div>
+      <div class="dashboard-preview">
+        <div class="preview-top"><span><span class="mini-symbol">S</span> Mi negocio</span><span class="demo-label">VISTA ILUSTRATIVA</span></div>
+        <div class="preview-body"><div class="preview-heading"><div><small>Todo en perspectiva</small><h2>Así va tu negocio</h2></div><span class="preview-calendar">Últimos 7 días</span></div>
+          <div class="preview-metrics"><div><small>Ventas registradas</small><strong>S/ 2,480<span>.00</span></strong><span class="metric-tag">Tu actividad, más clara</span></div><div><small>Productos por reponer</small><strong>03</strong><span class="metric-tag warning-tag">Revisa tu inventario</span></div></div>
+          <div class="chart-header"><strong>El ritmo de tus ventas</strong><span>Esta semana</span></div>
+          <div class="demo-chart" role="img" aria-label="Gráfica ilustrativa de ventas diarias, sin datos reales"><div class="chart-lines" aria-hidden="true"></div><div class="bars" aria-hidden="true"><i style="--bar: 36%"></i><i style="--bar: 53%"></i><i style="--bar: 44%"></i><i style="--bar: 70%"></i><i style="--bar: 58%"></i><i style="--bar: 88%"></i><i style="--bar: 76%"></i></div></div>
+          <div class="chart-days" aria-hidden="true"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        </div>
+      </div>
+      <div class="sabi-float"><app-sabi-avatar /><div><strong>¡Hola! Soy Sabi.</strong><p>Hagamos que tus datos<br>se conviertan en decisiones.</p></div><span class="sparkle" aria-hidden="true">✦</span></div>
+      <div class="visual-caption">Un equipo más inteligente empieza contigo.</div>
+    </div>
+  </section>
+
+  <div class="business-strip"><p>Tu esfuerzo merece mejores herramientas.</p><div><span>Bodegas</span><span>Ferreterías</span><span>Farmacias</span><span>Comercios que quieren crecer</span></div></div>
+
+  <section id="soluciones" class="solutions landing-container" aria-labelledby="solutions-title">
+    <div class="section-heading"><p class="eyebrow">DEL DÍA A DÍA A LA PRÓXIMA DECISIÓN</p><h2 id="solutions-title">Tú conoces tu negocio.<br>Ahora conoce mejor sus datos.</h2><p>Conecta lo que vendes, lo que tienes y lo que podrías hacer después.</p></div>
+    <div class="feature-grid">
+      <article class="feature feature-sales"><span class="feature-number">01 / VENTAS</span><div class="feature-icon" aria-hidden="true">↗</div><h3>Cada venta cuenta.<br>Haz que también te informe.</h3><p>Registra tus ventas y consulta su evolución. Identifica qué productos generan ingresos y encuentra una base más clara para tus decisiones.</p><span class="feature-bottom">De movimientos a información útil <span aria-hidden="true">→</span></span></article>
+      <article class="feature"><span class="feature-number">02 / INVENTARIO</span><div class="feature-icon" aria-hidden="true">▦</div><h3>Lo que necesitas,<br>cuando lo necesitas.</h3><p>Organiza tu catálogo, registra entradas y salidas y revisa alertas de stock. Planifica tus compras con el inventario y la rotación a la vista.</p><span class="feature-bottom">Más control sobre tus productos <span aria-hidden="true">→</span></span></article>
+      <article class="feature"><span class="feature-number">03 / EQUIPO</span><div class="feature-icon" aria-hidden="true">◎</div><h3>Un lugar para trabajar.<br>Un rumbo compartido.</h3><p>Gestiona tus negocios y el acceso de tu personal. Mantén cada operación en su espacio, con las funciones que corresponden a cada rol.</p><span class="feature-bottom">Tu operación, mejor organizada <span aria-hidden="true">→</span></span></article>
+    </div>
+  </section>
+
+  <section id="sabi" class="sabi-section" aria-labelledby="sabi-title"><div class="landing-container sabi-layout">
+    <div class="sabi-story"><span class="sabi-chip">CONOCE A TU NUEVO ASESOR</span><app-sabi-avatar class="sabi-large" /><h2 id="sabi-title">Pequeño jefecito.<br><span>Grandes preguntas.</span></h2><p>Sabi es tu asesor de inteligencia de negocio. Combina tus registros con ideas empresariales para ayudarte a pensar el siguiente paso.</p><ul><li>Analiza ventas, precios y stock del negocio activo.</li><li>Propone acciones y explica sus motivos.</li><li>Te ayuda a explorar ideas, incluso al empezar.</li></ul><a class="text-link" [routerLink]="auth.isAuthenticated() ? '/app/asistente' : '/registro'">Tomar mi próxima decisión con Sabi <span aria-hidden="true">→</span></a></div>
+    <div class="sabi-demo"><div class="demo-chat-head"><app-sabi-avatar /><div><strong>Sabi</strong><span>Tu asesor de negocio</span></div><span class="demo-label">EJEMPLO</span></div><p class="demo-prompt-label">Elige una pregunta para explorar</p><div class="question-options" role="group" aria-label="Ejemplos de consultas a Sabi">@for (example of examples; track example.question; let i = $index) { <button type="button" [class.selected]="selected() === i" [attr.aria-pressed]="selected() === i" (click)="selected.set(i)">{{ example.question }} <span aria-hidden="true">↗</span></button> }</div><div class="demo-answer" aria-live="polite"><span class="answer-label">SABI · {{ examples[selected()].label }}</span><p>{{ examples[selected()].answer }}</p></div><p class="demo-note">Respuestas ilustrativas. En el sistema, Sabi usa el contexto de tu negocio. Sus recomendaciones requieren tu criterio.</p></div>
+  </div></section>
+
+  <section id="comenzar" class="start-section landing-container" aria-labelledby="start-title"><div class="section-heading"><p class="eyebrow">EMPIEZA POR LO SIMPLE</p><h2 id="start-title">Tu próximo capítulo,<br>en tres pasos.</h2></div><ol class="steps"><li><span>01</span><h3>Crea tu espacio</h3><p>Registra tu cuenta y configura tu negocio con su rubro y tamaño.</p></li><li><span>02</span><h3>Conecta tu operación</h3><p>Añade tus productos, actualiza tu inventario y registra tus ventas.</p></li><li><span>03</span><h3>Decide con Sabi</h3><p>Pregunta, revisa los indicadores y convierte las recomendaciones en acciones.</p></li></ol></section>
+
+  <section class="faq-section landing-container" aria-labelledby="faq-title"><div><p class="eyebrow">SIN COMPLICACIONES</p><h2 id="faq-title">Lo que quizá<br>te estás preguntando.</h2></div><div class="faq-list"><details><summary>¿Necesito saber de inteligencia de negocio?</summary><p>No. Puedes consultar tus indicadores y hablar con Sabi en lenguaje cotidiano: qué reponer, qué promover o qué ideas probar.</p></details><details><summary>¿Me sirve si recién estoy empezando?</summary><p>Sí. Puedes organizar tu catálogo e inventario desde el inicio. Sabi puede proponer ideas para validar; las recomendaciones basadas en tu historial mejoran conforme registras operaciones.</p></details><details><summary>¿Puedo usarlo desde mi celular?</summary><p>El sistema se adapta a pantallas pequeñas y cuenta con opciones de accesibilidad: tamaño de texto, contraste, paletas alternativas y reducción de movimiento.</p></details><details><summary>¿Sabi toma decisiones por mí?</summary><p>Tú mantienes el control. Sabi propone y explica, pero no modifica registros ni garantiza resultados. Revisa los datos y las recomendaciones antes de actuar.</p></details></div></section>
+
+  <section class="final-cta landing-container"><div><p class="eyebrow">SMARTBUSINESS IA</p><h2>El siguiente paso de tu negocio<br>empieza con una buena decisión.</h2><p>Organiza tu presente. Encuentra oportunidades para lo que viene.</p><a class="btn" [routerLink]="auth.isAuthenticated() ? '/negocios' : '/registro'">{{ auth.isAuthenticated() ? 'Volver a mis negocios' : 'Empezar con SmartBusiness' }} <span aria-hidden="true">→</span></a></div><app-sabi-avatar /></section>
+</main>
+<footer class="landing-footer landing-container"><a routerLink="/" class="wordmark">SmartBusiness<span class="brand-ia">IA</span></a><p>Tu negocio. Tus datos. Mejores decisiones.</p><a [routerLink]="auth.isAuthenticated() ? '/negocios' : '/login'">{{ auth.isAuthenticated() ? 'Mis negocios' : 'Iniciar sesión' }} <span aria-hidden="true">↗</span></a></footer>

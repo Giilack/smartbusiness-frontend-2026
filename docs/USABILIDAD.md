@@ -124,3 +124,11 @@ Un usuario que prefiere el mouse también mejora:
 4. Con productos en el carrito, intenta ir a otra sección. Aparece el aviso de cambios sin guardar.
 5. En Productos, pulsa **Stock** en una fila y elige **Salida** con una cantidad mayor al stock. El sistema lo impide y explica por qué.
 6. En el menú de usuario, entra a **Mi cuenta y contraseña**. Escribe una contraseña actual equivocada (aparece el error junto al campo) y después la correcta. Cierra sesión y entra con la nueva.
+
+## Accesibilidad y adaptación global
+
+El botón **Accesibilidad** está disponible en todas las rutas, incluyendo inicio de sesión y selección de negocio. Permite texto al 100/125/150/200 %, alto contraste, espaciado de lectura, subrayado de enlaces y reducción de animaciones. Las preferencias se guardan localmente y se pueden restablecer; no se envían al servidor.
+
+Las tablas admiten foco por teclado y desplazamiento horizontal en pantallas pequeñas. El menú móvil cerrado no recibe foco. Los estados de stock y notificaciones incluyen texto además de color; las notificaciones se presentan por escrito y se anuncian a tecnologías de asistencia. Se respeta también la preferencia de movimiento reducido del sistema operativo.
+
+Verificación manual recomendada: recorrer login, negocios, productos, inventario, ventas, personal, cuenta y Sabi con Tab/Shift+Tab; usar el panel con teclado y Escape; comprobar persistencia tras recargar y restablecimiento; revisar cada pantalla a 320, 768 y 1280 px y con zoom al 200 %, en tema claro/oscuro y alto contraste. Desplazar las tablas con teclado sin desbordar la página y comprobar errores de formulario con lector de pantalla. La compilación no sustituye una auditoría WCAG ni pruebas con usuarios.

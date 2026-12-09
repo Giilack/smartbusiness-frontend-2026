@@ -11,6 +11,7 @@ import { ToastService } from '../../../core/services/toast.service';
         <div class="toast" [class]="'toast--' + t.type" role="alert">
           <span class="dot" aria-hidden="true"></span>
           <p>
+            <strong>{{ t.type === 'success' ? 'Completado: ' : t.type === 'error' ? 'Error: ' : t.type === 'warning' ? 'Atención: ' : 'Información: ' }}</strong>
             {{ t.text }}
             @if (t.action; as a) {
               <button type="button" class="action" (click)="a.run(); toast.dismiss(t.id)">{{ a.label }}</button>
@@ -28,7 +29,7 @@ import { ToastService } from '../../../core/services/toast.service';
       position: fixed;
       z-index: 1000;
       right: 1rem;
-      bottom: 1rem;
+      bottom: 5rem;
       display: flex;
       flex-direction: column;
       gap: 0.6rem;

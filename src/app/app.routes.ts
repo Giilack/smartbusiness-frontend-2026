@@ -104,10 +104,14 @@ export const routes: Routes = [
         path: 'asistente',
         loadComponent: () =>
           import('./features/asistente/asistente').then((m) => m.Asistente),
-        title: 'Asistente IA · SmartBusiness IA',
+        title: 'Sabi · Asistente IA · SmartBusiness IA',
       },
     ],
   },
-  { path: '', pathMatch: 'full', redirectTo: 'negocios' },
+  {
+    path: '', pathMatch: 'full',
+    loadComponent: () => import('./features/landing/landing').then((m) => m.Landing),
+    title: 'SmartBusiness IA · Tu negocio, con inteligencia',
+  },
   { path: '**', redirectTo: 'negocios' },
 ];

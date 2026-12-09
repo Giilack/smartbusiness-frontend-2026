@@ -1,15 +1,20 @@
-<div class="page-head">
+<div class="page-head sabi-head">
+  <app-sabi-avatar class="sabi-head__avatar" [thinking]="enviando()" />
   <div>
-    <h1>Asistente IA</h1>
-    <p>Pregunta sobre el estado de tu negocio. Usa las alertas de stock y demanda como contexto.</p>
+    <span class="sabi-eyebrow">INTELIGENCIA PARA TU NEGOCIO</span>
+    <h1>Sabi <span class="sabi-badge">Asistente IA</span></h1>
+    <p>Convierte tus datos en tu próxima buena decisión.</p>
   </div>
 </div>
 
 <div class="chat card">
+  <div class="sabi-toolbar"><span>Tu asesor de negocio</span><span class="sabi-powered">Con tecnología Gemini</span></div>
   <div class="chat__log" role="log" aria-live="polite">
     @if (!mensajes().length) {
       <div class="chat__empty">
-        <p class="muted">Empieza con una pregunta:</p>
+        <app-sabi-avatar class="sabi-welcome-avatar" />
+        <h2>Hola, soy Sabi.</h2>
+        <p class="sabi-intro">Te ayudo a ver oportunidades en tus ventas, elegir qué comprar y pensar cómo crecer. ¿Qué decisión tomamos hoy?</p>
         <div class="sugerencias">
           @for (s of sugerencias; track s) {
             <button type="button" class="btn btn--ghost btn--sm" (click)="preguntar(s)">{{ s }}</button>
@@ -19,14 +24,14 @@
     }
     @for (m of mensajes(); track $index) {
       <div class="msg" [class.msg--user]="m.autor === 'usuario'">
-        <span class="msg__who">{{ m.autor === 'usuario' ? 'Tú' : 'Asistente' }}</span>
+        <span class="msg__who">@if (m.autor === 'asistente') { <app-sabi-avatar class="sabi-message-avatar" /> }{{ m.autor === 'usuario' ? 'Tú' : 'Sabi' }}</span>
         <p class="msg__text">{{ m.texto }}</p>
       </div>
     }
     @if (enviando()) {
       <div class="msg">
-        <span class="msg__who">Asistente</span>
-        <p class="msg__text muted">Pensando…</p>
+        <span class="msg__who"><app-sabi-avatar class="sabi-message-avatar" [thinking]="true" /> Sabi</span>
+        <p class="msg__text">Estoy conectando tus datos con nuevas ideas…</p>
       </div>
     }
   </div>
@@ -37,7 +42,9 @@
       id="q"
       class="textarea"
       rows="2"
-      placeholder="Escribe tu pregunta…"
+      maxlength="2000"
+      [disabled]="enviando()"
+      placeholder="Pregúntale a Sabi: ¿cómo puedo mejorar mis ventas?"
       [ngModel]="pregunta()"
       (ngModelChange)="pregunta.set($event)"
       (keydown)="onKeydown($event)"
@@ -45,4 +52,5 @@
     ></textarea>
     <button type="submit" class="btn" [disabled]="enviando() || !pregunta().trim()">Enviar</button>
   </form>
+  <p class="sabi-note">Sabi combina los datos de tu negocio con recomendaciones generales. Revisa sus sugerencias antes de decidir.</p>
 </div>

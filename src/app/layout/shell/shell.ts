@@ -22,7 +22,7 @@ const NAV: NavItem[] = [
   { label: 'Inventario', icon: 'lucideRepeat', link: '/app/inventario', atajo: 3 },
   { label: 'Ventas', icon: 'lucideReceipt', link: '/app/ventas', atajo: 4 },
   { label: 'Personal', icon: 'lucideUsers', link: '/app/empleados', atajo: 5, soloDueno: true },
-  { label: 'Asistente IA', icon: 'lucideBot', link: '/app/asistente', atajo: 6 },
+  { label: 'Sabi · Asistente IA', icon: 'lucideBot', link: '/app/asistente', atajo: 6 },
 ];
 
 @Component({

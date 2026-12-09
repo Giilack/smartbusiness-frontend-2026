@@ -42,7 +42,7 @@
   @if (!filtrados().length) {
     <p class="muted" style="padding: 1rem 0">Ningún producto coincide con el filtro.</p>
   } @else {
-    <div class="table-wrap">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de datos; desplázate horizontalmente para ver todas las columnas">
       <table class="data">
         <thead>
           <tr>
@@ -67,6 +67,7 @@
               <td class="num">
                 <span class="badge" [class.badge--danger]="esStockBajo(p)" [class.badge--success]="!esStockBajo(p)">
                   {{ p.stockActual | number }}
+                  · {{ esStockBajo(p) ? 'Stock bajo' : 'Stock suficiente' }}
                 </span>
                 @if ((p.stockMinimo ?? 0) > 0) {
                   <span class="row-sub">mín. {{ p.stockMinimo }}</span>
