@@ -47,6 +47,7 @@ export class VentaList {
   private readonly productoSvc = inject(ProductoService);
 
   protected readonly loading = signal(true);
+  protected readonly loadError = signal(false);
   protected readonly ventas = signal<VentaResponse[]>([]);
   protected readonly expandida = signal<number | null>(null);
   private readonly nombres = signal<Map<number, string>>(new Map());
@@ -82,13 +83,25 @@ export class VentaList {
   protected readonly resumenActual = computed(() => this.resumen().find((r) => r.clave === this.periodo())!);
 
   constructor() {
+    this.cargar();
+  }
+
+  protected cargar(): void {
+    this.loading.set(true);
+    this.loadError.set(false);
     forkJoin({
-      ventas: this.ventaSvc.listar().pipe(catchError(() => of([] as VentaResponse[]))),
+      ventas: this.ventaSvc.listar(),
       productos: this.productoSvc.listar().pipe(catchError(() => of([] as ProductoResponse[]))),
-    }).subscribe(({ ventas, productos }) => {
-      this.ventas.set(ventas);
-      this.nombres.set(new Map(productos.map((p) => [p.idProducto, p.nombre])));
-      this.loading.set(false);
+    }).subscribe({
+      next: ({ ventas, productos }) => {
+        this.ventas.set(ventas);
+        this.nombres.set(new Map(productos.map((p) => [p.idProducto, p.nombre])));
+        this.loading.set(false);
+      },
+      error: () => {
+        this.loadError.set(true);
+        this.loading.set(false);
+      },
     });
   }
 

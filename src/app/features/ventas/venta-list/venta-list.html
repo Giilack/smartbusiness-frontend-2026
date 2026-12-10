@@ -8,6 +8,16 @@
 
 @if (loading()) {
   <app-spinner label="Cargando ventas…" />
+} @else if (loadError()) {
+  <div role="alert">
+    <app-empty-state
+      icon="lucideReceipt"
+      title="No se pudo cargar el historial"
+      message="Hubo un problema al consultar las ventas. Reintenta antes de registrar otra venta."
+    >
+      <button type="button" class="btn" (click)="cargar()">Reintentar</button>
+    </app-empty-state>
+  </div>
 } @else if (!ventas().length) {
   <app-empty-state
     icon="lucideReceipt"
