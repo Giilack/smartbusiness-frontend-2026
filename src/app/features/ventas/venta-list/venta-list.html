@@ -17,13 +17,42 @@
     <a routerLink="/app/ventas/nueva" class="btn">Registrar venta</a>
   </app-empty-state>
 } @else {
-  <div class="summary card card--tight">
-    <div><span class="muted">Ventas</span><strong>{{ ventas().length | number }}</strong></div>
-    <div><span class="muted">Ingresos acumulados</span><strong>{{ totalGeneral() | money }}</strong></div>
-  </div>
+  <section aria-labelledby="resumen-titulo">
+    <h2 id="resumen-titulo" class="visually-hidden">Resumen por período</h2>
+    <div class="periodos" role="group" aria-label="Elige el período que quieres ver">
+      @for (r of resumen(); track r.clave) {
+        <button
+          type="button"
+          class="periodo card"
+          [class.periodo--activo]="periodo() === r.clave"
+          [attr.aria-pressed]="periodo() === r.clave"
+          (click)="periodo.set(r.clave)"
+        >
+          <span class="periodo__titulo">
+            @if (periodo() === r.clave) {
+              <ng-icon name="lucideCheck" aria-hidden="true" />
+            }
+            {{ r.titulo }}
+          </span>
+          <span class="periodo__detalle">{{ r.detalle }}</span>
+          <strong class="periodo__ingreso">{{ r.ingreso | money }}</strong>
+          <span class="periodo__cantidad">{{ r.cantidad | number }} venta(s)</span>
+        </button>
+      }
+    </div>
+  </section>
+
+  <p class="lista-titulo" aria-live="polite">
+    <strong>{{ resumenActual().titulo }}:</strong>
+    {{ resumenActual().cantidad | number }} venta(s) por {{ resumenActual().ingreso | money }}
+  </p>
+
+  @if (!ventasFiltradas().length) {
+    <p class="muted sin-ventas">No hay ventas en este período.</p>
+  }
 
   <ul class="ventas">
-    @for (v of ventas(); track v.idVenta) {
+    @for (v of ventasFiltradas(); track v.idVenta) {
       <li class="card venta">
         <button type="button" class="venta__head" (click)="toggle(v.idVenta)" [attr.aria-expanded]="expandida() === v.idVenta">
           <div>

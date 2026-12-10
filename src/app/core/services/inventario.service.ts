@@ -13,6 +13,11 @@ export class InventarioService {
     return this.http.post<MovimientoResponse>(`${this.base}/movimientos`, body);
   }
 
+  /** Corrige solo el motivo de un movimiento; queda marcado como «(corregido)». */
+  corregirMotivo(idMovimiento: number, motivo: string): Observable<MovimientoResponse> {
+    return this.http.put<MovimientoResponse>(`${this.base}/movimientos/${idMovimiento}/motivo`, { motivo });
+  }
+
   historial(idProducto: number): Observable<MovimientoResponse[]> {
     return this.http.get<MovimientoResponse[]>(`${this.base}/movimientos/producto/${idProducto}`);
   }

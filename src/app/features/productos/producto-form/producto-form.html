@@ -14,7 +14,7 @@
   <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
     <div class="field" [class.field--error]="form.controls.nombre.touched && form.controls.nombre.invalid">
       <label for="nombre">Nombre *</label>
-      <input id="nombre" type="text" class="input" formControlName="nombre" required />
+      <input id="nombre" type="text" class="input" formControlName="nombre" required (blur)="sugerirPresentacion()" />
       @if (form.controls.nombre.touched && form.controls.nombre.invalid) {
         <span class="field-error">El nombre es obligatorio.</span>
       }
@@ -50,9 +50,91 @@
       </div>
       <div class="field">
         <label for="categoria">Categoría</label>
-        <input id="categoria" type="text" class="input" formControlName="categoria" autocomplete="off" />
+        <!-- Cada opción marca su propio «selected»: así se elige bien aunque la
+             lista de categorías llegue después que los datos del producto -->
+        <select id="categoria" class="select" (change)="elegirCategoria($any($event.target).value)">
+          <option value="" [selected]="!categoriaNueva() && !form.controls.categoria.value">Sin categoría</option>
+          @for (c of categorias(); track c) {
+            <option [value]="c" [selected]="!categoriaNueva() && form.controls.categoria.value === c">{{ c }}</option>
+          }
+          @if (form.controls.categoria.value && !categoriaNueva() && !categorias().includes(form.controls.categoria.value)) {
+            <option [value]="form.controls.categoria.value" selected>{{ form.controls.categoria.value }}</option>
+          }
+          <option value="__nueva__" [selected]="categoriaNueva()">+ Agregar categoría nueva…</option>
+        </select>
+        @if (categoriaNueva()) {
+          <label for="categoria-nueva" class="visually-hidden">Nombre de la nueva categoría</label>
+          <input
+            id="categoria-nueva"
+            type="text"
+            class="input categoria-nueva"
+            formControlName="categoria"
+            placeholder="Escribe la nueva categoría"
+            autocomplete="off"
+            maxlength="60"
+          />
+        }
       </div>
     </div>
+
+    <fieldset class="extra" formGroupName="medidas" aria-describedby="medidas-ayuda">
+      <legend>Presentación y medida</legend>
+      <p id="medidas-ayuda" class="field-hint">{{ medidas.ayudaContenido }}</p>
+      <div class="form-grid">
+        <div class="field">
+          <label for="unidadVenta">Se vende por *</label>
+          <select id="unidadVenta" class="select" formControlName="unidadVenta" required>
+            @for (u of opcionesVenta(); track u) {
+              <option [value]="u">{{ u }}</option>
+            }
+          </select>
+        </div>
+        @if (esFarmacia) {
+          <div class="field" [class.field--error]="form.controls.medidas.controls.concentracion.invalid">
+            <label for="concentracion">Concentración</label>
+            <div class="medida">
+              <input id="concentracion" type="number" min="0" step="any" class="input" formControlName="concentracion" placeholder="Ej. 500" aria-describedby="conc-ayuda" />
+              <label for="unidadConcentracion" class="visually-hidden">Unidad de concentración</label>
+              <select id="unidadConcentracion" class="select" formControlName="unidadConcentracion">
+                @for (u of medidas.unidadesConcentracion; track u) {
+                  <option [value]="u">{{ u }}</option>
+                }
+              </select>
+            </div>
+            <span id="conc-ayuda" class="field-hint">Del principio activo, por ejemplo 500 mg.</span>
+            @if (form.controls.medidas.controls.concentracion.invalid) {
+              <span class="field-error">La concentración debe ser mayor que cero.</span>
+            }
+          </div>
+        }
+        <div class="field" [class.field--error]="form.controls.medidas.controls.contenido.invalid">
+          <label for="contenido">{{ medidas.etiquetaContenido }}</label>
+          <div class="medida">
+            <input id="contenido" type="number" min="0" step="any" class="input" formControlName="contenido" placeholder="Ej. 400" />
+            <label for="unidadContenido" class="visually-hidden">Unidad del contenido</label>
+            <select id="unidadContenido" class="select" formControlName="unidadContenido">
+              @for (u of medidas.unidadesContenido; track u) {
+                <option [value]="u">{{ u }}</option>
+              }
+            </select>
+          </div>
+          @if (form.controls.medidas.controls.contenido.invalid) {
+            <span class="field-error">El contenido debe ser mayor que cero.</span>
+          }
+        </div>
+      </div>
+      @if (presentacionSugerida()) {
+        <p class="aviso-sugerencia" role="status">
+          <ng-icon name="lucideSparkles" aria-hidden="true" />
+          Completamos la presentación a partir del nombre del producto. Revísala antes de guardar.
+        </p>
+      }
+      @if (vistaPrevia(); as vp) {
+        <p class="vista-previa" aria-live="polite">
+          <ng-icon name="lucideEye" aria-hidden="true" /> Se mostrará como: <strong>{{ vp }}</strong>
+        </p>
+      }
+    </fieldset>
 
     @if (campos().length) {
       <fieldset class="extra" formGroupName="atributosExtra">

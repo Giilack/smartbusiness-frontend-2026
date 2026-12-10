@@ -37,6 +37,11 @@ import {
   lucideSquare,
   lucideTrendingDown,
   lucideVolume2,
+  lucideArchive,
+  lucideCircleOff,
+  lucideRotateCcw,
+  lucideCheck,
+  lucidePencil,
   lucideX,
 } from '@ng-icons/lucide';
 
@@ -84,5 +89,10 @@ export const APP_ICONS = {
   lucideSquare,
   lucideTrendingDown,
   lucideVolume2,
+  lucideArchive,
+  lucideCircleOff,
+  lucideRotateCcw,
+  lucideCheck,
+  lucidePencil,
   lucideX,
 };

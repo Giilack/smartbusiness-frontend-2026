@@ -60,9 +60,9 @@ form.card .btn {
   font-size: 0.85rem;
 }
 
-@media (min-width: 820px) {
+@container contenido (min-width: 51.25rem) {
   .layout {
-    grid-template-columns: 1fr 260px;
+    grid-template-columns: 1fr 16.25rem;
   }
 }
 

@@ -29,7 +29,17 @@ export class ProductoService {
     return this.http.put<ProductoResponse>(`${this.base}/${id}`, body);
   }
 
+  /** Desactiva el producto (borrado lógico): se puede reactivar después. */
   eliminar(id: number): Observable<void> {
     return this.http.delete<void>(`${this.base}/${id}`);
+  }
+
+  /** Productos desactivados del negocio, para poder reactivarlos. */
+  listarInactivos(): Observable<ProductoResponse[]> {
+    return this.http.get<ProductoResponse[]>(`${this.base}/inactivos`);
+  }
+
+  reactivar(id: number): Observable<ProductoResponse> {
+    return this.http.put<ProductoResponse>(`${this.base}/${id}/reactivar`, {});
   }
 }

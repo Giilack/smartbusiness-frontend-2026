@@ -53,8 +53,9 @@
   --shadow-md: 0 4px 14px rgba(23, 27, 52, 0.08), 0 2px 4px rgba(23, 27, 52, 0.06);
   --shadow-lg: 0 16px 40px rgba(23, 27, 52, 0.16);
 
-  --sidebar-w: 250px;
-  --topbar-h: 60px;
+  /* En rem: crecen con el tamaño de texto elegido en Accesibilidad */
+  --sidebar-w: 15.625rem;
+  --topbar-h: 3.75rem;
 
   --font: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto,
     Helvetica, Arial, sans-serif;
@@ -247,7 +248,7 @@ h4 {
 .grid {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
 }
 
 .muted {
@@ -437,7 +438,7 @@ kbd {
 .form-grid {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13.75rem), 1fr));
 }
 
 /* ------------------------------------------------------------------ Badge */
@@ -775,4 +776,12 @@ button, .btn, select, input:not([type='checkbox']):not([type='radio']) { min-hei
 .textarea:focus-visible {
   outline: 3px solid var(--c-primary);
   outline-offset: 1px;
+}
+
+/* Área de contenido como contenedor: las columnas de cada página dependen del
+   espacio real disponible (medido en rem), no del ancho de la ventana. Así, con
+   el texto al 150 % o 200 %, las columnas se apilan como en un celular. */
+main.container,
+.content {
+  container: contenido / inline-size;
 }
