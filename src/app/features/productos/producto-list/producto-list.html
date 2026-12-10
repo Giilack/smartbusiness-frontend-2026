@@ -10,7 +10,7 @@
 
 @if (loading()) {
   <app-spinner label="Cargando productos…" />
-} @else if (!productos().length) {
+} @else if (!productos().length && !inactivos().length) {
   <app-empty-state
     icon="lucidePackage"
     title="Tu catálogo está vacío"
@@ -21,6 +21,22 @@
     }
   </app-empty-state>
 } @else {
+  @if (esDueno()) {
+    <div class="vistas" role="group" aria-label="Qué productos mostrar">
+      <button type="button" class="vista-btn" [class.vista-btn--activa]="vista() === 'activos'" [attr.aria-pressed]="vista() === 'activos'" (click)="vista.set('activos')">
+        <ng-icon name="lucidePackage" aria-hidden="true" /> Activos <span class="contador">{{ productos().length }}</span>
+      </button>
+      <button type="button" class="vista-btn" [class.vista-btn--activa]="vista() === 'desactivados'" [attr.aria-pressed]="vista() === 'desactivados'" (click)="vista.set('desactivados')">
+        <ng-icon name="lucideArchive" aria-hidden="true" /> Desactivados <span class="contador">{{ inactivos().length }}</span>
+      </button>
+    </div>
+    @if (vista() === 'desactivados') {
+      <p class="aviso-vista" role="note">
+        <ng-icon name="lucideInfo" aria-hidden="true" />
+        Estos productos no se borraron: no aparecen en la venta ni en el inventario, pero conservan su stock e historial. Pulsa «Reactivar» para devolverlos al catálogo.
+      </p>
+    }
+  }
   <div class="toolbar card card--tight">
     <div class="field" style="flex: 1">
       <label for="q" class="visually-hidden">Buscar producto</label>
@@ -33,14 +49,24 @@
         (ngModelChange)="busqueda.set($event)"
       />
     </div>
-    <label class="check">
-      <input type="checkbox" [ngModel]="soloStockBajo()" (ngModelChange)="soloStockBajo.set($event)" />
-      Solo stock bajo
-    </label>
+    @if (vista() === 'activos') {
+      <label class="check">
+        <input type="checkbox" [ngModel]="soloStockBajo()" (ngModelChange)="soloStockBajo.set($event)" />
+        Solo stock bajo
+      </label>
+    }
   </div>
 
   @if (!filtrados().length) {
-    <p class="muted" style="padding: 1rem 0">Ningún producto coincide con el filtro.</p>
+    <p class="muted" style="padding: 1rem 0">
+      @if (vista() === 'desactivados' && !inactivos().length) {
+        No hay productos desactivados.
+      } @else if (vista() === 'activos' && !productos().length) {
+        No hay productos activos. Revisa la pestaña «Desactivados».
+      } @else {
+        Ningún producto coincide con el filtro.
+      }
+    </p>
   } @else {
     <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de datos; desplázate horizontalmente para ver todas las columnas">
       <table class="data">
@@ -55,9 +81,12 @@
         </thead>
         <tbody>
           @for (p of filtrados(); track p.idProducto) {
-            <tr>
+            <tr [class.fila--inactiva]="!p.activo" [class.fila--agotada]="p.activo && esAgotado(p)">
               <td>
                 <strong>{{ p.nombre }}</strong>
+                @if (presentacion(p); as pres) {
+                  <span class="row-sub presentacion">{{ pres }}</span>
+                }
                 @if (p.descripcion) {
                   <span class="row-sub">{{ p.descripcion }}</span>
                 }
@@ -65,17 +94,41 @@
               <td>{{ p.categoria || '—' }}</td>
               <td class="num">{{ p.precioVenta | money }}</td>
               <td class="num">
-                <span class="badge" [class.badge--danger]="esStockBajo(p)" [class.badge--success]="!esStockBajo(p)">
-                  <ng-icon class="estado-icono" aria-hidden="true" [name]="esStockBajo(p) ? 'lucideTriangleAlert' : 'lucideCircleCheck'" />
-                  {{ p.stockActual | number }}
-                  · {{ esStockBajo(p) ? 'Stock bajo' : 'Stock suficiente' }}
-                </span>
+                @if (!p.activo) {
+                  <span class="badge">
+                    <ng-icon class="estado-icono" aria-hidden="true" name="lucideArchive" />
+                    {{ p.stockActual | number }} · Desactivado
+                  </span>
+                } @else if (esAgotado(p)) {
+                  <span class="badge badge--danger">
+                    <ng-icon class="estado-icono" aria-hidden="true" name="lucideCircleOff" />
+                    0 · Agotado
+                  </span>
+                } @else {
+                  <span class="badge" [class.badge--warning]="esStockBajo(p)" [class.badge--success]="!esStockBajo(p)">
+                    <ng-icon class="estado-icono" aria-hidden="true" [name]="esStockBajo(p) ? 'lucideTriangleAlert' : 'lucideCircleCheck'" />
+                    {{ p.stockActual | number }}
+                    · {{ esStockBajo(p) ? 'Stock bajo' : 'Stock suficiente' }}
+                  </span>
+                }
                 @if ((p.stockMinimo ?? 0) > 0) {
                   <span class="row-sub">mín. {{ p.stockMinimo }}</span>
                 }
               </td>
               <td class="actions">
                 <div class="actions__group">
+                  @if (!p.activo) {
+                    <button
+                      type="button"
+                      class="btn btn--secondary btn--sm"
+                      (click)="reactivar(p)"
+                      [disabled]="reactivandoId() === p.idProducto"
+                      [attr.aria-label]="'Reactivar ' + p.nombre"
+                    >
+                      <ng-icon name="lucideRotateCcw" aria-hidden="true" />
+                      {{ reactivandoId() === p.idProducto ? 'Reactivando…' : 'Reactivar' }}
+                    </button>
+                  } @else {
                   <a
                     routerLink="/app/inventario"
                     [queryParams]="{ producto: p.idProducto }"
@@ -98,6 +151,7 @@
                     >
                       {{ eliminandoId() === p.idProducto ? 'Desactivando…' : 'Desactivar' }}
                     </button>
+                  }
                   }
                 </div>
               </td>

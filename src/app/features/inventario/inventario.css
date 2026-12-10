@@ -4,9 +4,9 @@
   grid-template-columns: 1fr;
   align-items: start;
 }
-@media (min-width: 980px) {
+@container contenido (min-width: 61.25rem) {
   .grid-2 {
-    grid-template-columns: minmax(320px, 420px) 1fr;
+    grid-template-columns: minmax(20rem, 26.25rem) 1fr;
   }
 }
 
@@ -30,7 +30,7 @@
   gap: 0.5rem;
   grid-template-columns: 1fr;
 }
-@media (min-width: 480px) {
+@container contenido (min-width: 30rem) {
   .radio-row {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -98,4 +98,70 @@ section.card table.data td {
 section.card table.data td:last-child {
   white-space: normal;
   min-width: 7rem;
+}
+
+/* Motivos frecuentes: botones grandes, fáciles de tocar (44 px) */
+.motivos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+.motivo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.motivo-chip:hover {
+  background: var(--c-surface-2);
+}
+.motivo-chip--activo {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+  color: var(--c-primary-dark);
+}
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--c-text-soft);
+}
+.motivo-celda {
+  min-width: 12rem;
+}
+.motivo-celda .motivo-corregir {
+  margin-left: 0.4rem;
+}
+.fila-edicion td {
+  background: var(--c-primary-soft);
+}
+.motivo-edicion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-width: 34rem;
+  position: sticky;
+  left: 0.75rem;
+}
+.motivo-edicion label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.motivo-edicion__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.historial-ayuda {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  margin-top: 0.75rem;
 }

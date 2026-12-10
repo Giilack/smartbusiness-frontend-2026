@@ -25,7 +25,7 @@
         <select id="prod" class="select" formControlName="idProducto" (change)="onProductoChange()" required>
           <option [ngValue]="null" disabled>Selecciona un producto…</option>
           @for (p of productos(); track p.idProducto) {
-            <option [ngValue]="p.idProducto">{{ p.nombre }} (stock {{ p.stockActual }})</option>
+            <option [ngValue]="p.idProducto">{{ p.nombre }}@if (presentacion(p); as pres) { · {{ pres }}} ({{ p.stockActual > 0 ? 'stock ' + p.stockActual : 'agotado' }})</option>
           }
         </select>
         @if (form.controls.idProducto.touched && form.controls.idProducto.invalid) {
@@ -70,7 +70,24 @@
 
       <div class="field">
         <label for="motivo">Motivo</label>
-        <input id="motivo" type="text" class="input" formControlName="motivo" placeholder="Ej: compra a proveedor, merma, conteo físico…" />
+        <div class="motivos" role="group" aria-label="Motivos frecuentes">
+          @for (m of motivosSugeridos(); track m) {
+            <button
+              type="button"
+              class="motivo-chip"
+              [class.motivo-chip--activo]="form.controls.motivo.value === m"
+              [attr.aria-pressed]="form.controls.motivo.value === m"
+              (click)="elegirMotivo(m)"
+            >
+              @if (form.controls.motivo.value === m) {
+                <ng-icon name="lucideCheck" aria-hidden="true" />
+              }
+              {{ m }}
+            </button>
+          }
+        </div>
+        <input id="motivo" type="text" class="input" formControlName="motivo" placeholder="O escribe otro motivo…" maxlength="180" />
+        <span class="field-hint">Elige uno de los motivos frecuentes o escribe el tuyo. Las ventas registran su salida automáticamente.</span>
       </div>
 
       @if (productoSel(); as p) {
@@ -127,12 +144,58 @@
                   </td>
                   <td class="num">{{ m.cantidad | number }}</td>
                   <td class="num">{{ m.stockResultante | number }}</td>
-                  <td>{{ m.motivo || '—' }}</td>
+                  <td class="motivo-celda">
+                    <span>{{ m.motivo || '—' }}</span>
+                    @if (puedeCorregir(m) && editandoId() !== m.idMovimiento) {
+                      <button
+                        type="button"
+                        class="btn btn--ghost btn--sm motivo-corregir"
+                        (click)="empezarCorreccion(m)"
+                        [attr.aria-label]="'Corregir el motivo del movimiento del ' + (m.fechaMovimiento | date: 'dd/MM/yy HH:mm')"
+                      >
+                        <ng-icon name="lucidePencil" aria-hidden="true" /> Corregir
+                      </button>
+                    }
+                  </td>
                 </tr>
+                @if (editandoId() === m.idMovimiento) {
+                  <!-- La edición ocupa una fila completa para que se vea entera aunque la tabla se desplace -->
+                  <tr class="fila-edicion">
+                    <td colspan="5">
+                      <div class="motivo-edicion">
+                        <label [for]="'mot-' + m.idMovimiento">Motivo correcto del movimiento del {{ m.fechaMovimiento | date: 'dd/MM/yy HH:mm' }}</label>
+                        <input
+                          [id]="'mot-' + m.idMovimiento"
+                          type="text"
+                          class="input"
+                          maxlength="180"
+                          [value]="motivoEditado()"
+                          (input)="motivoEditado.set($any($event.target).value)"
+                          (keydown.enter)="guardarCorreccion(m)"
+                          (keydown.escape)="cancelarCorreccion()"
+                        />
+                        <div class="motivo-edicion__acciones">
+                          <button type="button" class="btn btn--sm" (click)="guardarCorreccion(m)" [disabled]="guardandoMotivo() || !motivoEditado().trim()">
+                            {{ guardandoMotivo() ? 'Guardando…' : 'Guardar' }}
+                          </button>
+                          <button type="button" class="btn btn--ghost btn--sm" (click)="cancelarCorreccion()">Cancelar</button>
+                        </div>
+                      </div>
+                    </td>
+                  </tr>
+                }
               }
             </tbody>
           </table>
         </div>
+        <p class="field-hint historial-ayuda">
+          <ng-icon name="lucideInfo" aria-hidden="true" />
+          ¿Te equivocaste? Con «Corregir» cambias solo el motivo y queda marcado como «(corregido)».
+          Si la cantidad fue incorrecta, registra un <strong>Ajuste</strong> con el stock real.
+          @if (!esDueno()) {
+            Puedes corregir los movimientos de las últimas 24 horas; después, pídeselo al dueño.
+          }
+        </p>
       }
     </section>
   </div>

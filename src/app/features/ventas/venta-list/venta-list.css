@@ -64,3 +64,52 @@
   border-top: 1px solid var(--c-border);
   border-radius: 0;
 }
+
+/* Resumen por período: cada tarjeta también filtra la lista */
+.periodos {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+  margin-bottom: 1rem;
+}
+.periodo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.9rem 1rem;
+  text-align: left;
+  cursor: pointer;
+  border: 2px solid transparent;
+  font: inherit;
+  color: var(--c-text);
+}
+.periodo:hover {
+  border-color: var(--c-border);
+}
+.periodo--activo {
+  border-color: var(--c-primary);
+  background: var(--c-primary-soft);
+}
+.periodo__titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+.periodo__detalle,
+.periodo__cantidad {
+  font-size: 0.82rem;
+  color: var(--c-text-soft);
+}
+.periodo__ingreso {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.25rem;
+}
+.lista-titulo {
+  margin: 0 0 0.75rem;
+}
+.sin-ventas {
+  padding: 1rem 0;
+}

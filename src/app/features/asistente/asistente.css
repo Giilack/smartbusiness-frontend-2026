@@ -88,7 +88,7 @@
 .sugerencias .btn { text-align: left; justify-content: flex-start; white-space: normal; height: auto; line-height: 1.5; padding: 0.8rem 1rem; }
 .sabi-message-avatar { width: 26px; height: 26px; }
 .sabi-note { font-size: 0.73rem; line-height: 1.5; color: var(--c-text-soft); text-align: center; margin: -0.4rem 1.5rem 1rem; }
-@media (max-width: 540px) {
+@container contenido (max-width: 33.75rem) {
   .sabi-head__avatar { width: 64px; height: 64px; }
   .sabi-eyebrow { font-size: 0.6rem; }
   .sugerencias { grid-template-columns: 1fr; }

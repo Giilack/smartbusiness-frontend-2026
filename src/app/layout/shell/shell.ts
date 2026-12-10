@@ -6,6 +6,7 @@ import { AuthService } from '../../core/services/auth.service';
 import { TIPOS_NEGOCIO } from '../../core/models';
 import { ShortcutsHelp } from '../../shared/components/shortcuts-help/shortcuts-help';
 import { ThemeToggle } from '../../shared/components/theme-toggle/theme-toggle';
+import { AccessibilityService } from '../../shared/components/accessibility/accessibility';
 
 interface NavItem {
   label: string;
@@ -33,12 +34,30 @@ const NAV: NavItem[] = [
   host: {
     '(document:keydown)': 'onKeydown($event)',
     '(document:click)': 'onDocumentClick($event)',
+    '(window:resize)': 'alRedimensionar($event)',
   },
 })
 export class Shell {
   private readonly negocioSvc = inject(NegocioService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly accesibilidad = inject(AccessibilityService);
+
+  /**
+   * Ancho disponible medido en «rem» (unidades de texto), no en píxeles.
+   * Con el texto al 200 % un rem mide el doble, así que una laptop de 1366 px
+   * se comporta como una pantalla de ~683 px y la interfaz pasa al diseño
+   * compacto (menú desplegable) en lugar de amontonarse (WCAG 1.4.4 y 1.4.10).
+   */
+  protected readonly anchoVentana = signal(typeof window !== 'undefined' ? window.innerWidth : 1280);
+  protected readonly anchoRem = computed(() => this.anchoVentana() / (16 * (this.accesibilidad.preferences().size / 100)));
+  protected readonly escritorio = computed(() => this.anchoRem() >= 60);
+  protected readonly estrecho = computed(() => this.anchoRem() < 40);
+  protected readonly mini = computed(() => this.anchoRem() < 26.25);
+
+  protected alRedimensionar(ev: UIEvent): void {
+    this.anchoVentana.set((ev.target as Window).innerWidth);
+  }
 
   protected readonly drawerOpen = signal(false);
   protected readonly userMenuOpen = signal(false);

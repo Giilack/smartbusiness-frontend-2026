@@ -319,54 +319,50 @@
   outline: none;
 }
 
-/* ---------------------------------------------------------- Desktop >= 960 */
-@media (min-width: 960px) {
-  .sidebar {
-    visibility: visible;
-    transform: none;
-  }
-  .main {
-    margin-left: var(--sidebar-w);
-  }
-  .hamburger {
-    display: none;
-  }
-  .backdrop,
-  .shell--drawer-open .backdrop {
-    display: none;
-  }
-  .topbar__biz strong {
-    max-width: 320px;
-  }
-  .user-btn__name {
-    max-width: 200px;
-  }
+/* ------------------------------------------------------------ Escritorio
+   Las clases las calcula el componente con el ancho en «rem», así el diseño
+   se adapta también al tamaño de texto elegido en Accesibilidad. */
+.shell--escritorio .sidebar {
+  visibility: visible;
+  transform: none;
+}
+.shell--escritorio .main {
+  margin-left: var(--sidebar-w);
+}
+.shell--escritorio .hamburger {
+  display: none;
+}
+.shell--escritorio .backdrop,
+.shell--escritorio.shell--drawer-open .backdrop {
+  display: none;
+}
+.shell--escritorio .topbar__biz strong {
+  max-width: 20rem;
+}
+.shell--escritorio .user-btn__name {
+  max-width: 12.5rem;
 }
 
-@media (min-width: 640px) {
-  .quick-sale__label {
-    display: inline;
-  }
+.quick-sale__label {
+  display: inline;
 }
 
-/* En celulares: menos separación, sin el rubro ni el nombre del usuario
-   (queda el avatar) para que el nombre del negocio sea legible */
-@media (max-width: 639px) {
-  .topbar {
-    gap: 0.5rem;
-  }
-  .topbar__biz .badge,
-  .user-btn__id {
-    display: none;
-  }
+/* Pantalla estrecha (celular, o texto grande): menos separación, sin el
+   rubro ni el nombre del usuario (queda el avatar) y «Nueva venta» solo con
+   el ícono, para que el nombre del negocio sea legible */
+.shell--estrecho .topbar {
+  gap: 0.5rem;
+}
+.shell--estrecho .topbar__biz .badge,
+.shell--estrecho .user-btn__id,
+.shell--estrecho .quick-sale__label {
+  display: none;
 }
 
-@media (max-width: 420px) {
-  .topbar { flex-wrap: wrap; height: auto; min-height: var(--topbar-h); padding-block: .5rem; gap: .4rem; }
-  .topbar__biz { flex-basis: calc(100% - 60px); }
-  .topbar__actions { margin-left: 0; }
-}
+.shell--mini .topbar { flex-wrap: wrap; height: auto; min-height: var(--topbar-h); padding-block: .5rem; gap: .4rem; }
+.shell--mini .topbar__biz { flex-basis: calc(100% - 4rem); }
+.shell--mini .topbar__actions { margin-left: 0; }
 .main, .content, .container { min-width: 0; }
-.sidebar { max-width: calc(100vw - 56px); }
+.sidebar { max-width: calc(100vw - 3.5rem); }
 .user-btn { color: var(--c-text); }
 .user-btn__role { color: var(--c-text-soft); }

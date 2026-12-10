@@ -38,3 +38,41 @@
   flex-wrap: wrap;
   gap: 0.6rem;
 }
+
+/* Cantidad y unidad en la misma fila (ej. 400 | g) */
+.medida {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(6.5rem, auto);
+  gap: 0.5rem;
+}
+.field-hint {
+  font-size: 0.85rem;
+  color: var(--c-text-soft);
+  margin: 0 0 0.75rem;
+}
+.vista-previa {
+  margin-top: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--c-text-soft);
+  font-size: 0.92rem;
+}
+.vista-previa strong {
+  color: var(--c-text);
+}
+
+.categoria-nueva {
+  margin-top: 0.5rem;
+}
+.aviso-sugerencia {
+  display: flex;
+  gap: 0.4rem;
+  align-items: flex-start;
+  margin-top: 0.85rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--c-insight-soft);
+  color: var(--c-text);
+  font-size: 0.9rem;
+}

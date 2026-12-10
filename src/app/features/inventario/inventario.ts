@@ -17,6 +17,7 @@ import {
 } from '../../core/models';
 import { Spinner } from '../../shared/components/spinner/spinner';
 import { EmptyState } from '../../shared/components/empty-state/empty-state';
+import { describirPresentacion } from '../../core/utils/medidas';
 
 @Component({
   selector: 'app-inventario',
@@ -38,7 +39,21 @@ export class Inventario {
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);
   protected readonly productos = signal<ProductoResponse[]>([]);
+  protected readonly presentacion = (p: ProductoResponse) => describirPresentacion(p.atributosExtra);
   protected readonly historial = signal<MovimientoResponse[]>([]);
+
+  /** Motivos frecuentes para elegir con un toque cuando hay apuro. */
+  private readonly motivosPorTipo: Record<TipoMovimiento, string[]> = {
+    ENTRADA: ['Compra a proveedor', 'Reposición', 'Devolución de cliente', 'Regalo o promoción del proveedor'],
+    SALIDA: ['Merma o producto dañado', 'Producto vencido', 'Consumo interno', 'Devolución a proveedor', 'Pérdida o robo'],
+    AJUSTE: ['Conteo físico', 'Corrección de un error de registro'],
+  };
+  protected readonly motivosSugeridos = computed(() => this.motivosPorTipo[this.valores().tipoMovimiento as TipoMovimiento] ?? []);
+
+  /** Corrección del motivo en el historial. */
+  protected readonly editandoId = signal<number | null>(null);
+  protected readonly motivoEditado = signal('');
+  protected readonly guardandoMotivo = signal(false);
   protected readonly cargandoHistorial = signal(false);
 
   protected readonly form = this.fb.nonNullable.group({
@@ -105,6 +120,48 @@ export class Inventario {
         this.cargandoHistorial.set(false);
       },
       error: () => this.cargandoHistorial.set(false),
+    });
+  }
+
+  elegirMotivo(m: string): void {
+    this.form.controls.motivo.setValue(this.form.controls.motivo.value === m ? '' : m);
+  }
+
+  /** Las ventas no se editan; el empleado corrige solo movimientos de las últimas 24 horas. */
+  puedeCorregir(m: MovimientoResponse): boolean {
+    if (m.motivo === 'Venta') {
+      return false;
+    }
+    if (this.esDueno()) {
+      return true;
+    }
+    return Date.now() - new Date(m.fechaMovimiento).getTime() < 24 * 60 * 60 * 1000;
+  }
+
+  empezarCorreccion(m: MovimientoResponse): void {
+    this.editandoId.set(m.idMovimiento);
+    this.motivoEditado.set((m.motivo ?? '').replace(/ \(corregido\)$/, ''));
+    setTimeout(() => document.getElementById('mot-' + m.idMovimiento)?.focus());
+  }
+
+  cancelarCorreccion(): void {
+    this.editandoId.set(null);
+  }
+
+  guardarCorreccion(m: MovimientoResponse): void {
+    const motivo = this.motivoEditado().trim();
+    if (!motivo || this.guardandoMotivo()) {
+      return;
+    }
+    this.guardandoMotivo.set(true);
+    this.inventarioSvc.corregirMotivo(m.idMovimiento, motivo).subscribe({
+      next: (actualizado) => {
+        this.historial.update((list) => list.map((x) => (x.idMovimiento === m.idMovimiento ? actualizado : x)));
+        this.toast.success('Motivo corregido. Queda marcado como «(corregido)» en el historial.');
+        this.editandoId.set(null);
+        this.guardandoMotivo.set(false);
+      },
+      error: () => this.guardandoMotivo.set(false),
     });
   }
 

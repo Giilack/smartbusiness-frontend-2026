@@ -4,12 +4,12 @@
   grid-template-columns: 1fr;
   align-items: start;
 }
-@media (min-width: 900px) {
+@container contenido (min-width: 56.25rem) {
   .pos {
     grid-template-columns: 1fr 1fr;
   }
 }
-@media (min-width: 1180px) {
+@container contenido (min-width: 73.75rem) {
   .pos {
     grid-template-columns: 1fr 1.1fr;
   }
@@ -134,7 +134,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (min-width: 560px) {
+@container contenido (min-width: 35rem) {
   .cart-list li {
     grid-template-columns: 1fr auto auto auto;
     grid-template-areas: 'info qty sub remove';
@@ -178,4 +178,32 @@
   background: rgba(255, 255, 255, 0.18);
   border-color: rgba(255, 255, 255, 0.35);
   color: inherit;
+}
+
+.prod-list .presentacion {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--c-text-soft);
+}
+/* Agotado: visible para saber que existe, pero sin poder agregarlo */
+.prod-list li.agotado {
+  background: var(--c-surface-2);
+}
+.prod-list li.agotado strong {
+  color: var(--c-text-soft);
+}
+.prod-list li.agotado .btn:disabled {
+  opacity: 1;
+  color: var(--c-text-soft);
+}
+
+/* El carrito mantiene la misma estructura vacío o con productos, para que
+   al agregar el primero no se mueva nada (Nielsen #4: consistencia) */
+.carrito__vacio {
+  margin: 0.75rem 0 0;
+  padding: 1rem;
+  border: 1px dashed var(--c-border);
+  border-radius: var(--radius-sm);
+  text-align: center;
 }

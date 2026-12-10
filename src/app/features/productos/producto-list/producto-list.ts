@@ -11,6 +11,7 @@ import { ProductoResponse } from '../../../core/models';
 import { Spinner } from '../../../shared/components/spinner/spinner';
 import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 import { MoneyPipe } from '../../../shared/pipes/money.pipe';
+import { describirPresentacion } from '../../../core/utils/medidas';
 
 @Component({
   selector: 'app-producto-list',
@@ -32,14 +33,22 @@ export class ProductoList {
   protected readonly soloStockBajo = signal(false);
   protected readonly eliminandoId = signal<number | null>(null);
 
+  /** «activos»: catálogo en uso; «desactivados»: productos retirados que se pueden reactivar. */
+  protected readonly vista = signal<'activos' | 'desactivados'>('activos');
+  protected readonly inactivos = signal<ProductoResponse[]>([]);
+  protected readonly cargandoInactivos = signal(false);
+  protected readonly reactivandoId = signal<number | null>(null);
+  protected readonly presentacion = (p: ProductoResponse) => describirPresentacion(p.atributosExtra);
+
   protected readonly filtrados = computed(() => {
     const q = this.busqueda().trim().toLowerCase();
-    return this.productos().filter((p) => {
+    const lista = this.vista() === 'activos' ? this.productos() : this.inactivos();
+    return lista.filter((p) => {
       const coincide =
         !q ||
         p.nombre.toLowerCase().includes(q) ||
         (p.categoria ?? '').toLowerCase().includes(q);
-      const bajo = !this.soloStockBajo() || this.esStockBajo(p);
+      const bajo = this.vista() === 'desactivados' || !this.soloStockBajo() || this.esStockBajo(p);
       return coincide && bajo;
     });
   });
@@ -57,16 +66,66 @@ export class ProductoList {
       },
       error: () => this.loading.set(false),
     });
+    if (this.esDueno()) {
+      this.cargarInactivos();
+    }
+  }
+
+  private cargarInactivos(): void {
+    this.cargandoInactivos.set(true);
+    this.productoSvc.listarInactivos().subscribe({
+      next: (list) => {
+        this.inactivos.set(list);
+        this.cargandoInactivos.set(false);
+      },
+      error: () => this.cargandoInactivos.set(false),
+    });
+  }
+
+  /** Sin unidades: el producto sigue en el catálogo, pero no se puede vender. */
+  esAgotado(p: ProductoResponse): boolean {
+    return p.stockActual <= 0;
   }
 
   esStockBajo(p: ProductoResponse): boolean {
-    return (p.stockMinimo ?? 0) > 0 && p.stockActual <= (p.stockMinimo ?? 0);
+    return !this.esAgotado(p) && (p.stockMinimo ?? 0) > 0 && p.stockActual <= (p.stockMinimo ?? 0);
+  }
+
+  private reactivarSinConfirmar(p: ProductoResponse): void {
+    this.productoSvc.reactivar(p.idProducto).subscribe({
+      next: (actualizado) => {
+        this.toast.info(`"${p.nombre}" volvió al catálogo.`);
+        this.inactivos.update((list) => list.filter((x) => x.idProducto !== p.idProducto));
+        this.productos.update((list) => [...list, actualizado]);
+      },
+    });
+  }
+
+  async reactivar(p: ProductoResponse): Promise<void> {
+    const ok = await this.confirmar.ask({
+      title: `¿Reactivar "${p.nombre}"?`,
+      message: 'Volverá al catálogo, al punto de venta y al inventario con el mismo stock e historial que tenía.',
+      confirmLabel: 'Reactivar',
+    });
+    if (!ok) {
+      return;
+    }
+    this.reactivandoId.set(p.idProducto);
+    this.productoSvc.reactivar(p.idProducto).subscribe({
+      next: (actualizado) => {
+        this.toast.success(`"${p.nombre}" se reactivó y volvió al catálogo.`);
+        this.inactivos.update((list) => list.filter((x) => x.idProducto !== p.idProducto));
+        this.productos.update((list) => [...list, actualizado]);
+        this.reactivandoId.set(null);
+      },
+      error: () => this.reactivandoId.set(null),
+    });
   }
 
   async eliminar(p: ProductoResponse): Promise<void> {
     const ok = await this.confirmar.ask({
       title: `¿Desactivar "${p.nombre}"?`,
-      message: 'Dejará de aparecer en el catálogo y en el punto de venta. El historial de ventas y movimientos se conserva.',
+      message: 'Dejará de aparecer en el catálogo y en el punto de venta, pero no se borra: el historial se conserva y podrás reactivarlo desde la pestaña «Desactivados».',
       confirmLabel: 'Desactivar',
       danger: true,
     });
@@ -76,9 +135,11 @@ export class ProductoList {
     this.eliminandoId.set(p.idProducto);
     this.productoSvc.eliminar(p.idProducto).subscribe({
       next: () => {
-        this.toast.success('Producto desactivado.');
         this.productos.update((list) => list.filter((x) => x.idProducto !== p.idProducto));
+        this.inactivos.update((list) => [...list, { ...p, activo: false }]);
         this.eliminandoId.set(null);
+        // Deshacer en la misma notificación (Nielsen #3: control y libertad)
+        this.toast.success(`"${p.nombre}" se desactivó.`, { label: 'Deshacer', run: () => void this.reactivarSinConfirmar(p) });
       },
       error: () => this.eliminandoId.set(null),
     });

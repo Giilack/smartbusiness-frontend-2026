@@ -4,9 +4,9 @@
   grid-template-columns: 1fr;
   align-items: start;
 }
-@media (min-width: 900px) {
+@container contenido (min-width: 56.25rem) {
   .cuenta {
-    grid-template-columns: minmax(260px, 1fr) minmax(320px, 1.3fr);
+    grid-template-columns: minmax(16.25rem, 1fr) minmax(20rem, 1.3fr);
   }
 }
 

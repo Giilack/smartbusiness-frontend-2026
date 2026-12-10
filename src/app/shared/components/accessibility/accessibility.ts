@@ -40,6 +40,7 @@ export class AccessibilityService {
       const p = this.preferences();
       const root = this.document.documentElement;
       root.style.fontSize = `${p.size}%`;
+      root.setAttribute('data-text-size', String(p.size));
       root.toggleAttribute('data-high-contrast', p.contrast);
       root.toggleAttribute('data-reading-spacing', p.spacing);
       root.toggleAttribute('data-reduce-motion', p.motion);

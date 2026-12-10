@@ -11,6 +11,7 @@ import { ProductoResponse, VentaRequest } from '../../../core/models';
 import { Spinner } from '../../../shared/components/spinner/spinner';
 import { EmptyState } from '../../../shared/components/empty-state/empty-state';
 import { MoneyPipe } from '../../../shared/pipes/money.pipe';
+import { describirPresentacion } from '../../../core/utils/medidas';
 
 interface LineaCarrito {
   producto: ProductoResponse;
@@ -54,6 +55,16 @@ export class VentaForm implements ConCambiosPendientes {
       .filter((p) => p.stockActual > 0 && !enCarrito.has(p.idProducto))
       .filter((p) => !q || p.nombre.toLowerCase().includes(q));
   });
+
+  /** Productos sin stock: se muestran deshabilitados en lugar de desaparecer. */
+  protected readonly agotados = computed(() => {
+    const q = this.busqueda().trim().toLowerCase();
+    return this.productos()
+      .filter((p) => p.stockActual <= 0)
+      .filter((p) => !q || p.nombre.toLowerCase().includes(q));
+  });
+
+  protected readonly presentacion = (p: ProductoResponse) => describirPresentacion(p.atributosExtra);
 
   protected readonly total = computed(() =>
     this.carrito().reduce((acc, l) => acc + Number(l.producto.precioVenta) * l.cantidad, 0),

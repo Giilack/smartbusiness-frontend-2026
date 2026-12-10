@@ -1,7 +1,7 @@
 .kpis {
   display: grid;
   gap: 1rem;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 11.875rem), 1fr));
   margin-bottom: 1.5rem;
 }
 .kpi {
@@ -32,7 +32,7 @@
   grid-template-columns: 1fr;
   margin-bottom: 1.5rem;
 }
-@media (min-width: 900px) {
+@container contenido (min-width: 56.25rem) {
   .two-col {
     grid-template-columns: 1fr 1fr;
   }

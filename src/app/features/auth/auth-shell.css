@@ -255,3 +255,14 @@
   top: 1rem;
   right: 1rem;
 }
+
+/* Texto muy grande (150 % o 200 %): solo el formulario, a todo el ancho.
+   El panel de marca es decorativo y le quitaría espacio al contenido. */
+:host-context([data-text-size='150']) .auth,
+:host-context([data-text-size='200']) .auth {
+  grid-template-columns: 1fr;
+}
+:host-context([data-text-size='150']) .auth__brand-side,
+:host-context([data-text-size='200']) .auth__brand-side {
+  display: none;
+}

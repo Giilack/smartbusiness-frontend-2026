@@ -47,3 +47,63 @@ td.actions {
 table.data td .badge {
   margin-bottom: 0.15rem;
 }
+
+/* Pestañas Activos / Desactivados */
+.vistas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+.vista-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: var(--c-surface);
+  color: var(--c-text);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vista-btn--activa {
+  background: var(--c-primary);
+  border-color: var(--c-primary);
+  color: var(--c-primary-contrast);
+}
+.contador {
+  min-width: 1.6rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--c-surface-2);
+  color: var(--c-text);
+  font-size: 0.8rem;
+  text-align: center;
+}
+.aviso-vista {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--c-info-soft);
+  color: var(--c-text);
+  font-size: 0.92rem;
+}
+.presentacion {
+  color: var(--c-text-soft);
+  font-weight: 600;
+}
+/* Desactivado o agotado: atenuado, pero legible (no se usa solo opacidad baja) */
+.fila--inactiva td,
+.fila--agotada td:not(.actions) {
+  background: var(--c-surface-2);
+}
+.fila--inactiva strong {
+  text-decoration: line-through;
+  text-decoration-thickness: 1px;
+}
