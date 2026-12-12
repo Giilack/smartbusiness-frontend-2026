@@ -96,6 +96,7 @@
           class="user-btn"
           (click)="toggleUserMenu()"
           [attr.aria-expanded]="userMenuOpen()"
+          [attr.aria-label]="(usuario()?.nombre || 'Usuario') + ', ' + (negocio()?.rolUsuario === 'DUENO' ? 'Dueño' : 'Empleado') + ': menú de cuenta'"
           aria-haspopup="menu"
         >
           <span class="avatar" aria-hidden="true">{{ (usuario()?.nombre || '?')[0] }}</span>
