@@ -4,6 +4,7 @@ import { HttpErrorResponse } from '@angular/common/http';
 import { NgIcon } from '@ng-icons/core';
 import { SabiAvatar } from '../../shared/components/sabi-avatar/sabi-avatar';
 import { AccessibilityService } from '../../shared/components/accessibility/accessibility';
+import { environment } from '../../../environments/environment';
 import { IaService } from '../../core/services/ia.service';
 import { Bloque, formatearRespuesta, textoPlano } from './formato-respuesta';
 
@@ -42,6 +43,7 @@ export class Asistente {
     inject(DestroyRef).onDestroy(() => this.detenerVoz());
   }
 
+  protected readonly demo = environment.demo;
   protected readonly sugerencias = SUGERENCIAS;
   protected readonly mensajes = signal<Mensaje[]>([]);
   protected readonly pregunta = signal('');

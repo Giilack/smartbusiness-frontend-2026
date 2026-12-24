@@ -67,7 +67,7 @@ export class Login {
         },
         error: () => {
           this.entrandoDemo.set(false);
-          this.errorMsg.set('El servidor de demostración no respondió. Inténtalo otra vez en un minuto.');
+          this.errorMsg.set('No se pudo cargar la demostración. Revisa tu conexión e inténtalo otra vez.');
         },
       });
   }

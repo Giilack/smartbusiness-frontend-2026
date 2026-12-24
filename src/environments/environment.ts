@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
-  apiUrl: 'https://smartbusiness-demo-api.onrender.com/api',
-  /** Muestra la entrada sin registro. Requiere el backend con el perfil «demo». */
+  /** Con demo en true nadie llama a esta dirección: responde demo/servidor-demo.ts en el navegador. */
+  apiUrl: '/api',
   demo: true,
 };

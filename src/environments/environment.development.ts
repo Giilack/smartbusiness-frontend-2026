@@ -1,5 +1,6 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://localhost:8080/api',
+  /** Con demo en true nadie llama a esta dirección: responde demo/servidor-demo.ts en el navegador. */
+  apiUrl: '/api',
   demo: true,
 };

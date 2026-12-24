@@ -17,11 +17,7 @@
           {{ entrandoDemo() ? 'Preparando la demostración…' : 'Entrar con datos de ejemplo' }}
         </button>
         <p class="muted auth__demo" role="status">
-          @if (entrandoDemo()) {
-            El servidor gratuito se está encendiendo. Puede tardar un par de minutos; entrarás automáticamente.
-          } @else {
-            Sin registrarte. Es una demostración: los datos se borran cada cierto tiempo.
-          }
+          Sin registrarte. Los datos son ficticios, se guardan solo en este navegador y se reinician al volver a entrar.
         </p>
       }
 

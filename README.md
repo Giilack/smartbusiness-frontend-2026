@@ -8,8 +8,10 @@ Es un proyecto universitario en equipo. Esta copia parte del
 [repositorio original](https://github.com/JeremyVera2005/smartbusiness-frontend-2026) y conserva
 el historial y la autoría de cada integrante.
 
-La rama `main` es la versión del equipo. La rama `demo` agrega la entrada sin registro y necesita
-el [backend](https://github.com/Giilack/smartbusiness-backend-2026) con el perfil `demo`.
+La rama `main` es la versión del equipo. La rama `demo` es una demostración que
+funciona sin servidor: `src/app/demo/` responde las peticiones en el navegador, con datos ficticios y las reglas
+principales del [backend](https://github.com/Giilack/smartbusiness-backend-2026) en Java. Sabi responde con
+cálculos sobre esos datos, sin IA.
 
 ## Requisitos
 

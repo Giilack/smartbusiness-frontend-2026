@@ -17,7 +17,7 @@ export const authGuard: CanActivateFn = (_route, state) => {
 export const guestGuard: CanActivateFn = (route) => {
   const auth = inject(AuthService);
   const router = inject(Router);
-  // Con ?demo se empieza siempre de nuevo: la sesión anterior pudo borrarse con el servidor.
+  // Con ?demo se empieza siempre de nuevo, con los datos de ejemplo intactos.
   if (environment.demo && route.queryParamMap.has('demo')) {
     auth.logout(false);
     return true;

@@ -8,7 +8,7 @@
 </div>
 
 <div class="chat card">
-  <div class="sabi-toolbar"><span>Tu asesor de negocio</span><span class="sabi-powered">Con tecnología Gemini</span></div>
+  <div class="sabi-toolbar"><span>Tu asesor de negocio</span><span class="sabi-powered">{{ demo ? 'Respuestas de ejemplo, sin IA' : 'Con tecnología Gemini' }}</span></div>
   <div class="chat__log" role="log" aria-live="polite">
     @if (!mensajes().length) {
       <div class="chat__empty">
