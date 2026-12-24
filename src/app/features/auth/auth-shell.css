@@ -1,3 +1,9 @@
+.auth__demo {
+  margin: 0.6rem 0 1.5rem;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
 /* Estilos compartidos de las pantallas de autenticación — layout partido
    inspirado en el Figma "Proyecto Mype": formulario a un lado, panel de
    marca oscuro con formas decorativas al otro. En móvil, el panel de marca

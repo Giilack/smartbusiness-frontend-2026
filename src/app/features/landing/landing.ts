@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/services/auth.service';
 import { SabiAvatar } from '../../shared/components/sabi-avatar/sabi-avatar';
 import { ThemeToggle } from '../../shared/components/theme-toggle/theme-toggle';
@@ -12,6 +13,7 @@ import { ThemeToggle } from '../../shared/components/theme-toggle/theme-toggle';
 })
 export class Landing {
   protected readonly auth = inject(AuthService);
+  protected readonly demo = environment.demo;
   protected readonly selected = signal(0);
   protected readonly examples = [
     { question: '¿Qué debería reabastecer primero?', answer: 'Empieza por los productos con poco stock y mayor rotación. Revisa cuántos días de inventario quedan antes de decidir tu próxima compra.', label: 'Compras con criterio' },

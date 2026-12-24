@@ -4,6 +4,13 @@ Panel de gestión (Angular 22, standalone + signals, zoneless) para el backend S
 `smartbusiness-backend`. Multi-negocio con UI basada en rol y formularios de producto
 que se adaptan al tipo de negocio (config-driven).
 
+Es un proyecto universitario en equipo. Esta copia parte del
+[repositorio original](https://github.com/JeremyVera2005/smartbusiness-frontend-2026) y conserva
+el historial y la autoría de cada integrante.
+
+La rama `main` es la versión del equipo. La rama `demo` agrega la entrada sin registro y necesita
+el [backend](https://github.com/Giilack/smartbusiness-backend-2026) con el perfil `demo`.
+
 ## Requisitos
 
 - Node 20+ y npm
@@ -25,8 +32,7 @@ apunta la API a `http://localhost:8080/api`. El backend ya permite CORS desde `l
 npm run build
 ```
 
-En producción la API se resuelve como ruta relativa `/api` (`src/environments/environment.ts`),
-pensado para servir el frontend detrás del mismo dominio / un reverse proxy.
+En la rama `demo`, la dirección de la API está en `src/environments/environment.ts`.
 
 ## Estructura
 

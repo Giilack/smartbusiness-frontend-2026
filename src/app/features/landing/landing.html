@@ -10,7 +10,7 @@
     <div class="hero-copy"><p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> PARA QUIENES HACEN CRECER SU NEGOCIO</p>
       <h1 id="hero-title">Tu negocio tiene<br>potencial.<br><span>Dale inteligencia.</span></h1>
       <p class="hero-description">Ventas claras, inventario bajo control y un pequeño gran asesor a tu lado. Todo en un solo lugar, con SmartBusiness IA.</p>
-      <div class="hero-actions"><a class="btn cta-main" [routerLink]="auth.isAuthenticated() ? '/negocios' : '/registro'">{{ auth.isAuthenticated() ? 'Entrar a mi negocio' : 'Crear mi cuenta' }} <span aria-hidden="true">→</span></a><a class="text-link" href="#sabi">Quiero conocer a Sabi <span aria-hidden="true">↘</span></a></div>
+      <div class="hero-actions"><a class="btn cta-main" [routerLink]="auth.isAuthenticated() ? '/negocios' : '/registro'">{{ auth.isAuthenticated() ? 'Entrar a mi negocio' : 'Crear mi cuenta' }} <span aria-hidden="true">→</span></a>@if (demo) { <a class="text-link" routerLink="/login" [queryParams]="{ demo: 1 }">Probar con datos de ejemplo <span aria-hidden="true">→</span></a> }<a class="text-link" href="#sabi">Quiero conocer a Sabi <span aria-hidden="true">↘</span></a></div>
       <p class="hero-footnote">Menos intuición a ciegas. Más decisiones con contexto.</p>
     </div>
     <div class="hero-visual" aria-label="Vista ilustrativa del panel de negocio con Sabi">

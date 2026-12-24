@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -6,6 +6,10 @@ import { Router, RouterLink } from '@angular/router';
 import { NgIcon } from '@ng-icons/core';
 import { ThemeToggle } from '../../../shared/components/theme-toggle/theme-toggle';
 import { AuthService } from '../../../core/services/auth.service';
+import { NegocioService } from '../../../core/services/negocio.service';
+import { environment } from '../../../../environments/environment';
+import { switchMap } from 'rxjs';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-login',
@@ -17,6 +21,11 @@ export class Login {
   private readonly fb = inject(FormBuilder);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly negocios = inject(NegocioService);
+  private readonly destroyRef = inject(DestroyRef);
+
+  protected readonly demo = environment.demo;
+  protected readonly entrandoDemo = signal(false);
 
   protected readonly loading = signal(false);
   protected readonly errorMsg = signal<string | null>(null);
@@ -27,6 +36,41 @@ export class Login {
     email: ['', [Validators.required, Validators.email]],
     password: ['', [Validators.required]],
   });
+
+  constructor() {
+    if (this.demo && new URLSearchParams(location.search).has('demo')) {
+      this.entrarDemo();
+    }
+  }
+
+  /** Entra a una bodega de ejemplo sin registrarse y abre su panel. */
+  entrarDemo(): void {
+    if (this.loading() || this.entrandoDemo()) {
+      return;
+    }
+    this.entrandoDemo.set(true);
+    this.errorMsg.set(null);
+    this.negocios.limpiarSeleccion();
+    this.auth
+      .entrarDemo()
+      .pipe(
+        switchMap(() => this.negocios.listar()),
+        takeUntilDestroyed(this.destroyRef),
+      )
+      .subscribe({
+        next: (lista) => {
+          const bodega = lista.find((n) => n.tipoNegocio === 'BODEGA') ?? lista[0];
+          if (bodega) {
+            this.negocios.seleccionar(bodega);
+          }
+          void this.router.navigateByUrl(bodega ? '/app/dashboard' : '/negocios');
+        },
+        error: () => {
+          this.entrandoDemo.set(false);
+          this.errorMsg.set('El servidor de demostración no respondió. Inténtalo otra vez en un minuto.');
+        },
+      });
+  }
 
   submit(): void {
     if (this.form.invalid || this.loading()) {

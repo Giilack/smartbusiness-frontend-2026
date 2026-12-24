@@ -12,6 +12,19 @@
         <p class="field-error" role="alert" style="margin-bottom: 1rem; text-align: center">{{ errorMsg() }}</p>
       }
 
+      @if (demo) {
+        <button type="button" class="btn btn--block" (click)="entrarDemo()" [disabled]="entrandoDemo() || loading()">
+          {{ entrandoDemo() ? 'Preparando la demostración…' : 'Entrar con datos de ejemplo' }}
+        </button>
+        <p class="muted auth__demo" role="status">
+          @if (entrandoDemo()) {
+            El servidor gratuito se está encendiendo. Puede tardar un par de minutos; entrarás automáticamente.
+          } @else {
+            Sin registrarte. Es una demostración: los datos se borran cada cierto tiempo.
+          }
+        </p>
+      }
+
       <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
         <div class="field field--icon" [class.field--error]="form.controls.email.touched && form.controls.email.invalid">
           <label for="email">Correo electrónico</label>
@@ -56,7 +69,7 @@
           }
         </div>
 
-        <button type="submit" class="btn btn--block" [disabled]="loading()">
+        <button type="submit" class="btn btn--block" [disabled]="loading() || entrandoDemo()">
           {{ loading() ? 'Ingresando…' : 'Ingresar' }}
         </button>
       </form>
